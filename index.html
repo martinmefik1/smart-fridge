@@ -205,7 +205,7 @@
       <div class="barcode-actions"><button class="button button-primary" id="start-scan-button">Включить камеру</button><button class="button button-outline" id="stop-scan-button">Остановить</button></div>
       <div class="barcode-manual"><label class="field-label">Или введите штрихкод вручную<input id="barcode-input" inputmode="numeric" placeholder="Например, 4601234567890"></label><button class="button button-outline full-width" id="lookup-barcode-button">Найти продукт</button></div>
       <div id="barcode-result" class="barcode-result" aria-live="polite">После распознавания попробуем найти название в открытой базе Open Food Facts.</div>
-      <p class="field-hint">Обычный штрихкод обычно не содержит дату годности. Если производитель использует GS1 DataMatrix с датой, её можно будет считать отдельно. Пока срок нужно подтвердить вручную.</p>
+      <label class="field-label">Дата годности с упаковки (если известна)<input id="barcode-expiry" type="date"></label><p class="field-hint">Обычный штрихкод обычно не содержит дату годности. Если производитель использует GS1 DataMatrix с датой, её можно будет считать отдельно. Пока срок нужно подтвердить вручную.</p>
       <button class="button button-primary full-width hidden" id="add-barcode-product">Добавить продукт</button>
     </div>
   </div>
