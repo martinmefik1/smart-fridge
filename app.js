@@ -68,7 +68,7 @@
     catch(e){console.warn('Storage read failed',e);}
     return {products:seed(),shopping:[],used:[],family:['Я'],plan:[],demo:true};
   }
-  let state=load(), filter='all', query='', currentRecipe=null, toastTimer;
+  let state=load(), filter='all', query='', currentRecipe=null, toastTimer; state.used=state.used||[];state.family=state.family||['Я'];state.plan=state.plan||[];
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){showToast('Не удалось сохранить данные в браузере.');}}
   function productInfo(name){const s=name.toLocaleLowerCase('ru-RU');return catalog.find(x=>x.keys.some(k=>s.includes(k)))||null;}
   function emoji(p){return productInfo(p.name)?.emoji||categoryEmoji[p.category]||'📦';}
