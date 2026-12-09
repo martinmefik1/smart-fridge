@@ -1,0 +1,100 @@
+(() => {
+  'use strict';
+  const API='https://www.themealdb.com/api/json/v1/1';
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let meals=[];
+  function normalize(m){
+    const ingredients=[];
+    for(let i=1;i<=20;i++){const name=(m['strIngredient'+i]||'').trim(),measure=(m['strMeasure'+i]||'').trim();if(name)ingredients.push({name,measure});}
+    return {id:String(m.idMeal),name:m.strMeal||'Блюдо',image:m.strMealThumb||'',category:m.strCategory||'',area:m.strArea||'',instructions:m.strInstructions||'',ingredients};
+  }
+  function card(m){
+    return '<article class="recipe-card online-recipe-card"><div class="recipe-visual image-visual"><img src="'+esc(m.image)+'" alt="'+esc(m.name)+'" loading="lazy"><span class="match-badge">Онлайн-рецепт</span></div><div class="recipe-card-body"><h3>'+esc(m.name)+'</h3><p class="recipe-description">'+esc([m.category,m.area].filter(Boolean).join(' · '))+'</p><button class="text-button" data-online-meal="'+esc(m.id)+'">Открыть рецепт →</button></div></article>';
+  }
+  async function request(url){
+    const response=await fetch(url);if(!response.ok)throw new Error('API request failed');
+    const data=await response.json();return data.meals||[];
+  }
+  function renderOnline(target){
+    const box=$(target);if(!box)return;
+    const old=box.querySelectorAll('.online-recipe-card');old.forEach(x=>x.remove());
+    box.insertAdjacentHTML('afterbegin',meals.map(card).join(''));
+  }
+  async function search(term,random,target){
+    const box=$(target);if(box)box.insertAdjacentHTML('afterbegin','<div class="online-loading">Загружаем блюда из внешней базы…</div>');
+    try{
+      let raw;
+      if(random){
+        const data=await Promise.all(Array.from({length:8},()=>request(API+'/random.php')));
+        raw=data.flat();
+      } else if(term) raw=await request(API+'/search.php?s='+encodeURIComponent(term));
+      else raw=await request(API+'/search.php?f=c');
+      meals=raw.filter((m,i,a)=>a.findIndex(x=>x.idMeal===m.idMeal)===i).map(normalize);
+      if(box){box.querySelectorAll('.online-loading').forEach(x=>x.remove());renderOnline(target);}
+      if(!meals.length&&box)box.insertAdjacentHTML('afterbegin','<p class="muted">По запросу ничего не найдено. Попробуйте другое название.</p>');
+    }catch(e){if(box){box.querySelectorAll('.online-loading').forEach(x=>x.remove());box.insertAdjacentHTML('afterbegin','<p class="muted">Не удалось связаться с каталогом. Проверьте интернет.</p>');}}
+  }
+  async function detail(id){
+    const backdrop=$('#recipe-modal'),title=$('#recipe-modal-title'),body=$('#recipe-modal-content');
+    if(!backdrop||!title||!body)return;
+    title.textContent='Загружаем рецепт…';body.innerHTML='<p>Получаем ингредиенты и способ приготовления.</p>';backdrop.classList.remove('hidden');document.body.style.overflow='hidden';
+    try{
+      const data=await request(API+'/lookup.php?i='+encodeURIComponent(id));if(!data[0])throw new Error('No recipe');
+      const m=normalize(data[0]);title.textContent=m.name;
+      body.innerHTML='<img class="recipe-detail-image" src="'+esc(m.image)+'" alt="'+esc(m.name)+'"><div class="recipe-modal-meta"><span>'+esc(m.category)+'</span><span>'+esc(m.area)+'</span><span>Источник: TheMealDB</span></div><div class="recipe-modal-content"><h3>Ингредиенты</h3><ul class="ingredient-list">'+m.ingredients.map(x=>'<li>'+esc(x.name)+(x.measure?' — '+esc(x.measure):'')+'</li>').join('')+'</ul><h3>Приготовление</h3><div class="online-instructions">'+esc(m.instructions)+'</div><p class="field-hint">Рецепт и фотография предоставлены TheMealDB.</p></div><div class="recipe-modal-actions"><button class="button button-outline" data-close-modal>Закрыть</button></div>';
+    }catch(e){body.innerHTML='<p>Не удалось загрузить рецепт. Попробуйте ещё раз.</p>';}
+  }
+  function toast(msg){const el=$('#toast');if(el){el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}}
+  function getState(){try{return JSON.parse(localStorage.getItem('svezho.smartFridge.v1'))||{};}catch(e){return {};}}
+  function saveState(s){localStorage.setItem('svezho.smartFridge.v1',JSON.stringify(s));}
+  function inventoryNames(){return (getState().products||[]).map(p=>p.name).filter(Boolean);}
+  function renderPlan(days){
+    const box=$('#weekly-plan');if(!box)return;
+    box.innerHTML=days.map((day,i)=>'<article class="plan-day"><strong>День '+(i+1)+'</strong>'+['Завтрак','Обед','Ужин'].map(slot=>{const m=day[slot];return '<div class="plan-meal"><small>'+slot+'</small><button class="plan-meal-link" data-online-meal="'+esc(m.id)+'">'+esc(m.name)+'</button></div>';}).join('')+'</article>').join('');
+  }
+  async function makePlan(){
+    const button=$('#generate-plan');if(button){button.disabled=true;button.textContent='Собираем меню…';}
+    try{
+      let pool=meals;
+      if(pool.length<7){const raw=await Promise.all(Array.from({length:8},()=>request(API+'/random.php')));pool=raw.flat().filter((m,i,a)=>a.findIndex(x=>x.idMeal===m.idMeal)===i).map(normalize);meals=pool;}
+      if(pool.length<3)throw new Error('Not enough recipes');
+      const days=Array.from({length:7},(_,i)=>({'Завтрак':pool[(i*3)%pool.length],'Обед':pool[(i*3+1)%pool.length],'Ужин':pool[(i*3+2)%pool.length]}));
+      const state=getState();state.plan=days.map(d=>({meals:{Завтрак:d['Завтрак'],Обед:d['Обед'],Ужин:d['Ужин']},goal:$('#plan-goal')?.value||'balanced',calories:Number($('#plan-calories')?.value)||2000,servings:Number($('#plan-servings')?.value)||2}));saveState(state);renderPlan(days);toast('Составлено меню: 7 дней, 21 приём пищи');
+    }catch(e){toast('Не удалось составить меню. Попробуйте ещё раз.');}
+    finally{if(button){button.disabled=false;button.textContent='Составить меню на 7 дней';}}
+  }
+  async function addPlanShopping(){
+    const state=getState(),days=state.plan||[];if(!days.length){toast('Сначала составьте меню');return;}
+    const ids=[...new Set(days.flatMap(d=>Object.values(d.meals||{}).map(m=>m.id).filter(Boolean)))];
+    let added=0;const have=(state.products||[]).map(p=>p.name.toLowerCase());
+    for(const id of ids){
+      try{const rows=await request(API+'/lookup.php?i='+encodeURIComponent(id));if(!rows[0])continue;
+        const m=normalize(rows[0]);for(const item of m.ingredients){const key=item.name.toLowerCase();if(!have.some(x=>x.includes(key)||key.includes(x))) {
+          if(!(state.shopping||[]).some(x=>!x.done&&x.name.toLowerCase()===key)){state.shopping=state.shopping||[];state.shopping.push({id:'plan-'+id+'-'+added,name:item.name,done:false});added++;}
+        }}
+      }catch(e){}
+    }
+    saveState(state);toast(added?'Добавлено в список покупок: '+added:'Не удалось найти недостающие ингредиенты');
+    document.querySelector('[data-nav="shopping"]')?.click();
+  }
+  async function chefSearch(){
+    const query=$('#chef-query')?.value.trim(),inventory=$('#chef-use-inventory')?.checked,products=inventoryNames();
+    let term=query;
+    if(!term&&inventory&&products.length)term=products[0];
+    if(!term){toast('Напишите блюдо или добавьте продукты в холодильник');return;}
+    await search(term,false,'#chef-results');
+  }
+  document.addEventListener('click',e=>{
+    const recipe=e.target.closest('[data-online-meal]');if(recipe){e.preventDefault();e.stopImmediatePropagation();detail(recipe.dataset.onlineMeal);return;}
+    if(e.target.closest('#generate-plan')){e.preventDefault();e.stopImmediatePropagation();makePlan();return;}
+    if(e.target.closest('#plan-to-shopping')){e.preventDefault();e.stopImmediatePropagation();addPlanShopping();return;}
+    if(e.target.closest('#chef-find')){e.preventDefault();e.stopImmediatePropagation();chefSearch();return;}
+    if(e.target.closest('#chef-online')){e.preventDefault();e.stopImmediatePropagation();const q=$('#chef-query')?.value.trim()||inventoryNames()[0]||'';search(q,false,'#chef-results');return;}
+    if(e.target.closest('#online-recipe-find')){search($('#online-recipe-search')?.value.trim()||'',false,'#recipe-grid');return;}
+    if(e.target.closest('#online-recipe-popular')){search('',true,'#recipe-grid');return;}
+    if(e.target.closest('[data-nav="recipes"]'))setTimeout(()=>search('chicken',false,'#recipe-grid'),50);
+    if(e.target.closest('[data-nav="planner"]'))setTimeout(()=>{const s=getState();if(s.plan?.length)renderPlan(s.plan.map(d=>d.meals||{}));},50);
+  },true);
+  search('chicken',false,'#recipe-grid');
+})();
