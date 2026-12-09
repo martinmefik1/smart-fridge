@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Свежо — умный помощник для хранения продуктов, контроля сроков годности и планирования еды.">
+  <title>Свежо — умный холодильник</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Свежо — на главную" data-nav="dashboard">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">свежо<span>.</span></span>
+      </a>
+
+      <div class="workspace-label">МОЙ ДОМ</div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-item active" data-nav="dashboard"><span class="nav-icon">⌂</span><span>Обзор</span></button>
+        <button class="nav-item" data-nav="fridge"><span class="nav-icon">▤</span><span>Мой холодильник</span><span class="nav-count" id="nav-product-count">0</span></button>
+        <button class="nav-item" data-nav="recipes"><span class="nav-icon">♨</span><span>Рецепты</span></button>
+        <button class="nav-item" data-nav="shopping"><span class="nav-icon">☷</span><span>Список покупок</span><span class="nav-count" id="nav-shopping-count">0</span></button>
+        <button class="nav-item" data-nav="planner"><span class="nav-icon">▦</span><span>План питания</span><span class="tiny-lock">PRO</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="pro-card">
+          <div class="pro-spark">✳</div>
+          <div class="pro-card-title">Больше от свежо</div>
+          <p>Персональное меню, умные рецепты и семейный доступ.</p>
+          <button class="pro-link" data-nav="pro">Попробовать PRO <span>↗</span></button>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span> Ваши продукты сохранены на устройстве</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-brand" data-nav="dashboard" aria-label="На главную"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">свежо<span>.</span></span></button>
+        <div class="breadcrumbs"><span>Мой дом</span><span class="crumb-sep">/</span><strong id="page-title">Обзор</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" id="notification-button" aria-label="Уведомления">♧<i id="notification-dot"></i></button>
+          <div class="profile-chip"><span class="avatar">Г</span><span class="profile-name">Мой профиль</span><span class="chevron">⌄</span></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> ВАШ УМНЫЙ ПОМОЩНИК</div>
+              <h1>Хорошего дня<span class="heading-dot">.</span></h1>
+              <p class="muted lead">Всё свежее, всё под контролем. Посмотрим, что у нас сегодня?</p>
+            </div>
+            <div class="date-pill"><span>◷</span><span id="today-date"></span></div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="hero-kicker"><span class="sparkle">✦</span> ИДЕЯ НА СЕГОДНЯ</span>
+              <h2>Вкусно готовить.<br><em>Меньше выбрасывать.</em></h2>
+              <p>Подберём блюдо из того, что уже есть дома. Сначала используем продукты, которые скоро испортятся.</p>
+              <button class="button button-light" id="hero-recipe-button">Что приготовить? <span>↗</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-circle circle-one"></div><div class="hero-circle circle-two"></div>
+              <div class="food-plate"><div class="plate-inner"><span class="food-leaf leaf-a">✦</span><span class="food-leaf leaf-b">✦</span><span class="food-tomato">●</span><span class="food-herb">〰</span><span class="food-citrus">◒</span></div></div>
+              <span class="art-label label-top">FRESH DAILY</span><span class="art-label label-bottom">GOOD FOOD, LESS WASTE</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon icon-green">▤</div><div class="stat-label">Всего продуктов</div>
+              <div class="stat-bottom"><strong id="stat-total">0</strong><span class="stat-note">в запасе</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-orange">◷</div><div class="stat-label">Скоро испортятся</div>
+              <div class="stat-bottom"><strong id="stat-expiring">0</strong><span class="stat-note">в ближайшие 3 дня</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-lilac">♨</div><div class="stat-label">Можно приготовить</div>
+              <div class="stat-bottom"><strong id="stat-recipes">0</strong><span class="stat-note">подходящих рецептов</span></div>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <div><div class="eyebrow">НЕ УПУСТИТЕ</div><h2>Пора использовать</h2></div>
+            <button class="text-button" data-nav="fridge">Все продукты <span>→</span></button>
+          </div>
+          <div class="expiring-grid" id="expiring-preview"></div>
+
+          <div class="section-heading recent-heading">
+            <div><div class="eyebrow">ВАШИ ЗАПАСЫ</div><h2>В холодильнике</h2></div>
+            <button class="button button-outline button-small" id="quick-add-button"><span>＋</span> Добавить продукт</button>
+          </div>
+          <div class="product-grid" id="dashboard-products"></div>
+          <div class="empty-state hidden" id="dashboard-empty"><div class="empty-illustration">🥬</div><h3>Пока здесь пусто</h3><p>Добавьте первые продукты, и мы начнём следить за их свежестью.</p><button class="button button-primary" data-open-add>＋ Добавить продукт</button></div>
+        </section>
+
+        <section class="view" id="view-fridge">
+          <div class="page-intro">
+            <div><div class="eyebrow">ВАШИ ЗАПАСЫ</div><h1>Мой холодильник<span class="heading-dot">.</span></h1><p class="muted lead">Добавляйте продукты, следите за сроками и ничего не забывайте.</p></div>
+            <button class="button button-primary" data-open-add>＋ Добавить продукт</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Найти продукт..." autocomplete="off"></label>
+            <div class="filter-chips" id="category-filters">
+              <button class="filter-chip active" data-filter="all">Все</button>
+              <button class="filter-chip" data-filter="dairy">Молочное</button>
+              <button class="filter-chip" data-filter="meat">Мясо и рыба</button>
+              <button class="filter-chip" data-filter="vegetables">Овощи и фрукты</button>
+              <button class="filter-chip" data-filter="other">Другое</button>
+            </div>
+          </div>
+          <div class="inventory-summary" id="inventory-summary"></div>
+          <div class="product-grid fridge-product-grid" id="fridge-products"></div>
+          <div class="empty-state hidden" id="fridge-empty"><div class="empty-illustration">🧊</div><h3>Ничего не найдено</h3><p>Попробуйте изменить поиск или добавьте продукт в холодильник.</p><button class="button button-primary" data-open-add>＋ Добавить продукт</button></div>
+        </section>
+
+        <section class="view" id="view-recipes">
+          <div class="page-intro">
+            <div><div class="eyebrow">ГОТОВИМ С УМОМ</div><h1>Идеи для ужина<span class="heading-dot">.</span></h1><p class="muted lead">Рецепты, которые помогут использовать ваши продукты.</p></div>
+          </div>
+          <div class="recipe-banner"><div><span class="hero-kicker">✦ ПОДБОР ПО ВАШИМ ПРОДУКТАМ</span><h2>Что есть — то и готовим.</h2><p>Покажем блюда, для которых у вас уже есть большая часть ингредиентов.</p></div><div class="recipe-banner-icon">♨</div></div>
+          <div class="section-heading recipe-heading"><div><div class="eyebrow">ПОДХОДЯТ ВАМ</div><h2>Рецепты из холодильника</h2></div><span class="result-count" id="recipe-result-count"></span></div>
+          <div class="recipe-grid" id="recipe-grid"></div>
+          <div class="empty-state hidden" id="recipes-empty"><div class="empty-illustration">🍳</div><h3>Нужно немного ингредиентов</h3><p>Добавьте продукты в холодильник, и здесь появятся идеи для блюд.</p><button class="button button-primary" data-nav="fridge">Открыть холодильник</button></div>
+        </section>
+
+        <section class="view" id="view-shopping">
+          <div class="page-intro">
+            <div><div class="eyebrow">НИЧЕГО НЕ ЗАБЫТЬ</div><h1>Список покупок<span class="heading-dot">.</span></h1><p class="muted lead">Запишите нужное и отмечайте покупки по пути в магазин.</p></div>
+          </div>
+          <form class="shopping-add-form" id="shopping-form"><span class="shopping-plus">＋</span><input id="shopping-input" type="text" maxlength="70" placeholder="Что нужно купить?" required><button class="button button-primary" type="submit">Добавить</button></form>
+          <div class="shopping-layout"><div class="shopping-list-card"><div class="list-card-head"><div><h2>Купить</h2><span class="muted small" id="shopping-progress">0 покупок</span></div><button class="text-button" id="clear-done-button">Убрать купленное</button></div><div id="shopping-items"></div><div class="shopping-empty hidden" id="shopping-empty">Список пока пуст. Добавьте то, что нужно купить.</div></div><aside class="shopping-tip"><div class="tip-icon">✳</div><h3>Покупайте с умом</h3><p>Сначала проверьте холодильник. Возможно, часть продуктов уже есть дома.</p><button class="text-button" data-nav="fridge">Проверить запасы →</button></aside></div>
+        </section>
+
+        <section class="view" id="view-planner">
+          <div class="page-intro"><div><div class="eyebrow">МЕНЮ БЕЗ ХАОСА</div><h1>План питания<span class="heading-dot">.</span></h1><p class="muted lead">Продумайте неделю заранее и покупайте только нужное.</p></div></div>
+          <div class="locked-feature"><div class="locked-art"><div class="locked-plate">♨</div><div class="locked-spark">✦</div></div><div class="locked-copy"><span class="pro-label">✦ СВЕЖО PRO</span><h2>Неделя вкусных решений.</h2><p>Персональное меню на 7 дней с учётом ваших запасов, предпочтений и продуктов, которые нужно использовать в первую очередь.</p><ul><li>Завтраки, обеды и ужины на неделю</li><li>Автоматический список покупок</li><li>Планирование для всей семьи</li></ul><button class="button button-primary" data-nav="pro">Открыть возможности PRO <span>↗</span></button></div></div>
+        </section>
+
+        <section class="view" id="view-pro">
+          <div class="page-intro"><div><div class="eyebrow">БОЛЬШЕ ПОЛЬЗЫ КАЖДЫЙ ДЕНЬ</div><h1>Свежо PRO<span class="heading-dot">.</span></h1><p class="muted lead">Ваш личный помощник на кухне — от меню до последнего кусочка.</p></div></div>
+          <div class="pro-hero"><div><span class="pro-label">✦ МЕНЬШЕ РУТИНЫ, БОЛЬШЕ ВКУСА</span><h2>Еда, покупки и планы.<br><em>Всё в одном месте.</em></h2><p>Расширьте возможности Свежо и превратите обычный холодильник в продуманную систему питания.</p></div><div class="pro-hero-stamp">PRO<br><span>✦</span></div></div>
+          <div class="pro-benefits"><article><span>♨</span><h3>Умные рецепты</h3><p>Идеи блюд по вашим продуктам и вкусовым предпочтениям.</p></article><article><span>▦</span><h3>Меню на неделю</h3><p>План питания с автоматическим списком недостающих покупок.</p></article><article><span>♡</span><h3>Семейный доступ</h3><p>Один общий холодильник для всех, кто живёт вместе.</p></article><article><span>✧</span><h3>Умные подсказки</h3><p>Больше идей, как использовать продукты вовремя.</p></article></div>
+          <div class="pricing-wrap"><div class="pricing-heading"><div class="eyebrow">ВЫБЕРИТЕ СВОЙ ПЛАН</div><h2>Больше свежих идей.</h2><p class="muted">Тарифы примерные. Оплата пока не подключена.</p></div><div class="pricing-grid"><article class="price-card"><span class="price-name">Бесплатно</span><div class="price-value">0 ₽<span>/ навсегда</span></div><p>Всё необходимое для порядка в холодильнике.</p><ul><li>Учёт продуктов</li><li>Контроль сроков</li><li>Список покупок</li><li>Базовые рецепты</li></ul><button class="button button-outline full-width" disabled>Ваш текущий план</button></article><article class="price-card featured-price"><span class="popular-tag">ПОПУЛЯРНЫЙ</span><span class="price-name">Свежо PRO</span><div class="price-value">149 ₽<span>/ месяц</span></div><p>Больше возможностей для тех, кто любит планировать.</p><ul><li>Всё из бесплатного тарифа</li><li>Расширенная книга рецептов</li><li>Меню на 7 дней</li><li>Семейный доступ</li></ul><button class="button button-primary full-width" id="subscribe-button">Скоро запуск</button></article><article class="price-card"><span class="price-name">Годовой</span><div class="price-value">1 190 ₽<span>/ год</span></div><p>Выгоднее при использовании весь год.</p><ul><li>Все возможности PRO</li><li>Одна оплата на год</li><li>Экономия относительно помесячной оплаты</li></ul><button class="button button-outline full-width" id="yearly-button">Скоро запуск</button></article></div></div>
+        </section>
+
+        <footer class="app-footer"><span>свежо<span class="heading-dot">.</span> <span id="footer-year"></span></span><span>Меньше отходов. Больше вкусных дней.</span><button id="storage-info-button">О данных и хранении</button></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="modal-card">
+      <div class="modal-head"><div><div class="eyebrow">ВАШИ ЗАПАСЫ</div><h2 id="product-modal-title">Добавить продукт</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div>
+      <form id="product-form">
+        <label class="field-label">Название продукта<input id="product-name" name="name" type="text" maxlength="55" placeholder="Например, молоко" required></label>
+        <div class="form-row"><label class="field-label">Категория<select id="product-category" name="category"><option value="dairy">Молочное</option><option value="meat">Мясо и рыба</option><option value="vegetables">Овощи и фрукты</option><option value="other">Другое</option></select></label><label class="field-label">Количество<input id="product-quantity" name="quantity" type="number" min="0.1" max="999" step="0.1" value="1" required></label></div>
+        <div class="form-row"><label class="field-label">Единица<select id="product-unit" name="unit"><option value="шт.">шт.</option><option value="г">г</option><option value="кг">кг</option><option value="мл">мл</option><option value="л">л</option><option value="уп.">уп.</option></select></label><label class="field-label">Где хранится<select id="product-storage" name="storage"><option value="fridge">Холодильник</option><option value="freezer">Морозилка</option><option value="pantry">Шкаф</option></select></label></div>
+        <div class="form-row"><label class="field-label">Дата покупки<input id="product-purchased" name="purchased" type="date" required></label><label class="field-label">Годен до<input id="product-expiry" name="expiry" type="date" required></label></div>
+        <p class="field-hint" id="expiry-hint">Подскажем ориентировочный срок хранения. Проверьте дату на упаковке.</p>
+        <label class="checkbox-field"><input id="product-opened" type="checkbox"><span>Упаковка уже открыта</span></label>
+        <div class="modal-actions"><button type="button" class="button button-outline" data-close-modal>Отмена</button><button type="submit" class="button button-primary">Сохранить продукт</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
+    <div class="modal-card recipe-modal-card"><div class="modal-head"><div><div class="eyebrow">ИДЕЯ ДЛЯ ВАС</div><h2 id="recipe-modal-title">Рецепт</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><div id="recipe-modal-content"></div></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
