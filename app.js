@@ -120,7 +120,7 @@
   function navigate(v){if(!titles[v])return;$$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));$$('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav===v));$('#page-title').textContent=titles[v];window.scrollTo({top:0,behavior:'smooth'});if(v==='fridge')renderFridge();if(v==='recipes')renderRecipes();}
   function showToast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
   function openModal(id){$('#'+id).classList.remove('hidden');document.body.style.overflow='hidden';}
-  function closeModal(){$$('.modal-backdrop').forEach(x=>x.classList.add('hidden'));document.body.style.overflow='';}
+  function closeModal(){$('.modal-backdrop').forEach(x=>x.classList.add('hidden'));document.body.style.overflow='';if(typeof stopScanner==='function')stopScanner();}
   function suggestExpiry(){
     const name=$('#product-name').value.trim(), cat=$('#product-category').value, storage=$('#product-storage').value, purchased=$('#product-purchased').value||iso(new Date());
     let n=productInfo(name)?.days||({dairy:5,meat:2,vegetables:5,other:7}[cat]||5);
@@ -211,7 +211,7 @@
   async function startScanner(){
     if(!('BarcodeDetector' in window)){showToast('Сканирование камерой не поддерживается этим браузером. Введите код вручную.');return;}
     try{
-      const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','qr_code','data_matrix']});
+      const supported=await BarcodeDetector.getSupportedFormats();const formats=['ean_13','ean_8','upc_a','upc_e','code_128','qr_code','data_matrix'].filter(x=>supported.includes(x));if(!formats.length)throw new Error('No barcode formats');const detector=new BarcodeDetector({formats});
       window.__freshBarcodeDetector=detector;
       barcodeStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
       const video=$('#barcode-video');video.srcObject=barcodeStream;video.classList.remove('hidden');$('#barcode-placeholder').classList.add('hidden');await video.play();scanFrame();
@@ -267,8 +267,7 @@
   $('#storage-info-button').addEventListener('click',()=>alert('Сейчас данные сохраняются только в локальном хранилище этого браузера на этом устройстве. Они не синхронизируются с другими устройствами и не отправляются на сервер. Не очищайте данные сайта, если хотите сохранить список. Для аккаунтов, общей базы и оплаты потребуется серверная часть.'));
   $('#today-date').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
   $('#footer-year').textContent=new Date().getFullYear();
-  $$('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal();}));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){stopScanner();closeModal();}});
-  $('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id==='barcode-modal')stopScanner();}));
+  $('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal();}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
   render();save();
 })();
