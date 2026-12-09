@@ -64,9 +64,9 @@
     ];
   }
   function load() {
-    try { const raw=localStorage.getItem(KEY); if(raw){const v=JSON.parse(raw);return {products:Array.isArray(v.products)?v.products:[],shopping:Array.isArray(v.shopping)?v.shopping:[],demo:!!v.demo};} }
+    try { const raw=localStorage.getItem(KEY); if(raw){const v=JSON.parse(raw);return {products:Array.isArray(v.products)?v.products:[],shopping:Array.isArray(v.shopping)?v.shopping:[],used:Array.isArray(v.used)?v.used:[],family:Array.isArray(v.family)?v.family:['Я'],plan:Array.isArray(v.plan)?v.plan:[],demo:!!v.demo};} }
     catch(e){console.warn('Storage read failed',e);}
-    return {products:seed(),shopping:[],demo:true};
+    return {products:seed(),shopping:[],used:[],family:['Я'],plan:[],demo:true};
   }
   let state=load(), filter='all', query='', currentRecipe=null, toastTimer;
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){showToast('Не удалось сохранить данные в браузере.');}}
@@ -116,7 +116,7 @@
     $('#nav-shopping-count').textContent=state.shopping.filter(x=>!x.done).length;
   }
   function render(){renderDashboard();renderFridge();renderRecipes();renderShopping();}
-  const titles={dashboard:'Обзор',fridge:'Мой холодильник',recipes:'Рецепты',shopping:'Список покупок',planner:'План питания',pro:'Свежо PRO'};
+  const titles={dashboard:'Обзор',fridge:'Мой холодильник',recipes:'Рецепты',shopping:'Список покупок',planner:'План питания',pro:'Свежо PRO',chef:'Умный повар',family:'Семейный холодильник',impact:'Меньше отходов',basket:'Умная корзина'};
   function navigate(v){if(!titles[v])return;$$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));$$('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav===v));$('#page-title').textContent=titles[v];window.scrollTo({top:0,behavior:'smooth'});if(v==='fridge')renderFridge();if(v==='recipes')renderRecipes();}
   function showToast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
   function openModal(id){$('#'+id).classList.remove('hidden');document.body.style.overflow='hidden';}
@@ -133,6 +133,7 @@
   }
   function removeProduct(pid,used){
     const p=state.products.find(x=>x.id===pid);if(!p)return;
+    if(used){state.used=state.used||[];state.used.push({name:p.name,at:iso(new Date()),quantity:p.quantity,unit:p.unit});}
     state.products=state.products.filter(x=>x.id!==pid);state.demo=false;save();render();showToast(used?'«'+p.name+'» отмечен как использованный':'Продукт удалён');
   }
   function openRecipe(rid){
@@ -269,5 +270,24 @@
   $('#footer-year').textContent=new Date().getFullYear();
   document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal();}));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-  render();save();
+  
+  function renderFamily(){const box=$('#family-members');if(!box)return;box.innerHTML=(state.family||[]).map((n,i)=>'<div class="family-member"><span class="member-avatar">'+esc(n.slice(0,1).toUpperCase())+'</span><strong>'+esc(n)+'</strong><span>'+(i===0?'Владелец':'Участник')+'</span></div>').join('');}
+  function renderImpact(){const used=(state.used||[]).length,waste=state.products.filter(p=>daysLeft(p.expiry)<0).length,total=used+waste;$('#impact-used').textContent=used;$('#impact-waste').textContent=waste;$('#impact-rate').textContent=total?Math.round(used/total*100)+'%':'0%';}
+  function renderBasket(){const seen=new Set(state.products.filter(p=>daysLeft(p.expiry)>=0).map(p=>p.name.toLowerCase()));const picks=recipeMatches().slice(0,5);const map=new Map();picks.forEach(r=>r.missing.forEach(i=>{const key=i[0].toLowerCase();if(!seen.has(key))map.set(key,{name:i[0],count:(map.get(key)?.count||0)+1});}));const rows=[...map.values()].sort((a,b)=>b.count-a.count);$('#basket-suggestions').innerHTML=rows.length?rows.map(x=>'<div class="basket-row"><div><strong>'+esc(x.name)+'</strong><small>Нужно для '+x.count+' подходящих рецептов</small></div><button class="button button-outline button-small" data-basket-add="'+esc(x.name)+'">В покупки</button></div>').join(''):'<div class="tool-panel">Пока нечего докупать: подходящие рецепты не требуют дополнительных ингредиентов.</div>';}
+  function renderPlan(){const box=$('#weekly-plan');if(!box)return;box.innerHTML=(state.plan||[]).length?state.plan.map((p,i)=>'<article class="plan-day"><strong>День '+(i+1)+'</strong><span>'+esc(p.name)+'</span><small>'+p.time+' минут · '+esc(p.diff)+'</small></article>').join(''):'<p class="muted">Нажмите «Составить меню», чтобы получить план на неделю.</p>';}
+  function makePlan(){const ranked=recipeMatches();const pool=ranked.length?ranked:recipes;state.plan=Array.from({length:7},(_,i)=>pool[i%pool.length]);save();renderPlan();showToast('Меню на 7 дней составлено');}
+  function planMissing(){const names=new Set(state.products.filter(p=>daysLeft(p.expiry)>=0).map(p=>p.name.toLowerCase()));let n=0;(state.plan||[]).forEach(r=>r.ing.filter(i=>!names.has(i[0].toLowerCase())).forEach(i=>{if(!state.shopping.some(x=>!x.done&&x.name.toLowerCase()===i[0].toLowerCase())){state.shopping.push({id:id(),name:i[0],done:false});n++;}}));save();renderShopping();showToast(n?'Добавлено в покупки: '+n:'План не требует дополнительных покупок');}
+  function findChefIdeas(){const q=$('#chef-query').value.trim().toLowerCase();const ranked=recipeMatches().map(r=>{const text=(r.name+' '+r.desc+' '+r.ing.map(x=>x[0]).join(' ')).toLowerCase();return {...r,chefScore:r.score+(q&&text.includes(q)?35:0)};}).sort((a,b)=>b.chefScore-a.chefScore);const result=ranked.slice(0,8);$('#chef-results').innerHTML=result.length?result.map(r=>'<article class="recipe-card"><div class="recipe-visual" style="background:'+r.bg+'"><span class="recipe-emoji">'+r.emoji+'</span><span class="match-badge">'+r.matches.length+'/'+r.ing.length+' ингредиентов дома</span></div><div class="recipe-card-body"><h3>'+esc(r.name)+'</h3><p class="recipe-description">'+esc(r.desc)+'</p><button class="text-button" data-open-recipe="'+r.id+'">Открыть рецепт →</button></div></article>').join(''):'<div class="tool-panel">Пока мало продуктов для подбора. Добавьте запасы или откройте общую книгу рецептов.</div>';}
+  async function enableNotifications(){if(!('Notification' in window)){showToast('Этот браузер не поддерживает уведомления');return;}const permission=await Notification.requestPermission();if(permission==='granted'){showToast('Напоминания включены');checkExpiryNotifications();}else showToast('Разрешение на уведомления не получено');}
+  function checkExpiryNotifications(){if(!('Notification' in window)||Notification.permission!=='granted')return;const today=iso(new Date());if(localStorage.getItem('svezho.lastExpiryNotice')===today)return;const due=state.products.filter(p=>daysLeft(p.expiry)>=0&&daysLeft(p.expiry)<=2);if(due.length){new Notification('Свежо: проверьте продукты',{body:due.slice(0,4).map(p=>p.name).join(', ')+(due.length>4?' и ещё '+(due.length-4):'')});localStorage.setItem('svezho.lastExpiryNotice',today);}}
+  $('#chef-find').addEventListener('click',findChefIdeas);
+  $('#family-form').addEventListener('submit',e=>{e.preventDefault();const name=$('#family-member-name').value.trim();if(!name)return;state.family=state.family||[];if(state.family.some(x=>x.toLowerCase()===name.toLowerCase())){showToast('Этот участник уже добавлен');return;}state.family.push(name);save();$('#family-member-name').value='';renderFamily();});
+  $('#generate-plan').addEventListener('click',makePlan);
+  $('#plan-to-shopping').addEventListener('click',planMissing);
+  $('#basket-refresh').addEventListener('click',renderBasket);
+  $('#enable-notifications').addEventListener('click',enableNotifications);
+  $('#basket-suggestions').addEventListener('click',e=>{const b=e.target.closest('[data-basket-add]');if(b)addShopping(b.dataset.basketAdd);});
+  document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){const v=n.dataset.nav;if(v==='chef')findChefIdeas();if(v==='family')renderFamily();if(v==='impact')renderImpact();if(v==='basket')renderBasket();if(v==='planner')renderPlan();}});
+
+  render();renderFamily();renderImpact();renderBasket();renderPlan();checkExpiryNotifications();save();
 })();
