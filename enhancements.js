@@ -62,7 +62,9 @@
       const goal=$('#plan-goal')?.value||'balanced';
       const focus={protein:['chicken','beef','fish','seafood','egg','pork'],carbs:['pasta','rice','potato','bread','noodle'],lowcarb:['salad','seafood','fish','chicken','vegetable'],lean:['salad','seafood','fish','chicken','vegetable'],gain:['beef','pasta','rice','chicken','potato']}[goal]||[];
       const ranked=pool.slice().sort((a,b)=>{const score=m=>{const t=(m.name+' '+m.category+' '+m.ingredients.map(x=>x.name).join(' ')).toLowerCase();return focus.reduce((n,k)=>n+(t.includes(k)?1:0),0);};return score(b)-score(a);});
-      const days=Array.from({length:7},(_,i)=>({'Завтрак':ranked[(i*3)%ranked.length],'Обед':ranked[(i*3+1)%ranked.length],'Ужин':ranked[(i*3+2)%ranked.length]}));
+      const slotTerms={'Завтрак':['breakfast','egg','omelette','pancake','toast','porridge'],'Обед':['soup','salad','pasta','rice','curry','vegetarian'],'Ужин':['chicken','beef','fish','seafood','roast','pork','lamb']};
+      const slotPools={};Object.keys(slotTerms).forEach(slot=>{slotPools[slot]=ranked.slice().sort((a,b)=>{const score=m=>{const t=(m.name+' '+m.category+' '+m.ingredients.map(x=>x.name).join(' ')).toLowerCase();return slotTerms[slot].reduce((n,k)=>n+(t.includes(k)?1:0),0)+(slot==='Завтрак'&&m.category.toLowerCase()==='breakfast'?5:0);};return score(b)-score(a);});});
+      const days=Array.from({length:7},(_,i)=>({'Завтрак':slotPools['Завтрак'][i%slotPools['Завтрак'].length],'Обед':slotPools['Обед'][(i+1)%slotPools['Обед'].length],'Ужин':slotPools['Ужин'][(i+2)%slotPools['Ужин'].length]}));
       const state=getState();state.plan=days.map(d=>({meals:{Завтрак:d['Завтрак'],Обед:d['Обед'],Ужин:d['Ужин']},goal:$('#plan-goal')?.value||'balanced',calories:Number($('#plan-calories')?.value)||2000,servings:Number($('#plan-servings')?.value)||2}));saveState(state);renderPlan(days);toast('Составлено меню: 7 дней, 21 приём пищи');
     }catch(e){toast('Не удалось составить меню. Попробуйте ещё раз.');}
     finally{if(button){button.disabled=false;button.textContent='Составить меню на 7 дней';}}
