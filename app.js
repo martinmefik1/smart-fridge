@@ -35,7 +35,22 @@
     {id:'fish',name:'Рыба с овощами',emoji:'🐟',time:25,diff:'Средне',desc:'Лёгкое блюдо с запечёнными овощами.',bg:'#e8eee8',ing:[['Рыба',['рыб','лосос','форел']],['Картофель',['картоф']],['Помидоры',['помидор','томат']],['Лук',['лук']]],steps:['Разогрейте духовку до 190 °C.','Нарежьте овощи, добавьте масло и специи.','Выложите рыбу поверх овощей и приправьте.','Запекайте до полной готовности рыбы и овощей.']},
     {id:'pancakes',name:'Домашние сырники',emoji:'🥞',time:20,diff:'Средне',desc:'Золотистые сырники на завтрак или десерт.',bg:'#f0e9dc',ing:[['Творог',['творог']],['Яйца',['яйц']],['Мука',['мука']],['Сметана',['сметан']]],steps:['Разомните творог, смешайте с яйцом и мукой.','Сформируйте небольшие сырники и слегка обваляйте в муке.','Обжарьте на умеренном огне с двух сторон до золотистой корочки.','Подавайте со сметаной.']},
     {id:'sandwich',name:'Горячие бутерброды',emoji:'🥪',time:12,diff:'Легко',desc:'Хрустящий хлеб с расплавленным сыром и томатами.',bg:'#eee9dd',ing:[['Хлеб',['хлеб']],['Сыр',['сыр']],['Помидоры',['помидор','томат']]],steps:['Нарежьте хлеб и помидоры.','Выложите на хлеб томаты и ломтики сыра.','Запекайте в духовке или готовьте на сковороде под крышкой.','Подавайте, когда сыр расплавится.']},
-    {id:'smoothie',name:'Банановый смузи',emoji:'🍌',time:5,diff:'Легко',desc:'Быстрый напиток из банана и молока.',bg:'#f1eddc',ing:[['Банан',['банан']],['Молоко',['молок']],['Йогурт',['йогурт']]],steps:['Очистите банан и нарежьте кусочками.','Добавьте молоко и йогурт в блендер.','Взбейте до однородной консистенции.','Подавайте сразу после приготовления.']}
+    {id:'smoothie',name:'Банановый смузи',emoji:'🍌',time:5,diff:'Легко',desc:'Быстрый напиток из банана и молока.',bg:'#f1eddc',ing:[['Банан',['банан']],['Молоко',['молок']],['Йогурт',['йогурт']]],steps:['Очистите банан и нарежьте кусочками.','Добавьте молоко и йогурт в блендер.','Взбейте до однородной консистенции.','Подавайте сразу после приготовления.']},
+    {id:'shakshuka',name:'Шакшука',emoji:'🍅',time:25,diff:'Средне',desc:'Яйца в густом томатном соусе с пряностями.',bg:'#f3e6dc',ing:[['Яйца',['яйц']],['Помидоры',['помидор','томат']],['Перец',['перец']],['Лук',['лук']]],steps:['Нарежьте лук и перец, обжарьте до мягкости.','Добавьте помидоры и тушите 8–10 минут со специями.','Сделайте углубления и аккуратно вбейте яйца.','Накройте крышкой и готовьте до желаемой степени готовности яиц.']},
+    {id:'potato',name:'Картофель по-домашнему',emoji:'🥔',time:35,diff:'Легко',desc:'Румяная картошка с луком и ароматными травами.',bg:'#eee9db',ing:[['Картофель',['картоф']],['Лук',['лук']],['Зелень',['зелень','салат']]],steps:['Нарежьте картофель дольками и обсушите.','Обжарьте на среднем огне до золотистой корочки.','Добавьте лук и готовьте до мягкости.','Посолите, добавьте зелень и подавайте.']},
+    {id:'casserole',name:'Овощная запеканка',emoji:'🥘',time:40,diff:'Средне',desc:'Сытная запеканка из сезонных овощей и сыра.',bg:'#e8eee3',ing:[['Картофель',['картоф']],['Помидоры',['помидор','томат']],['Сыр',['сыр']],['Молоко',['молок']]],steps:['Нарежьте овощи тонкими ломтиками.','Выложите слоями в форму, приправьте.','Залейте небольшим количеством молока и посыпьте сыром.','Запекайте при 180 °C до мягкости овощей.']},
+    {id:'coleslaw',name:'Салат с яблоком',emoji:'🥬',time:12,diff:'Легко',desc:'Свежий хрустящий салат с лёгкой кисло-сладкой заправкой.',bg:'#e5eee5',ing:[['Яблоки',['яблок']],['Морковь',['морков']],['Зелень',['зелень','салат']]],steps:['Натрите морковь и яблоко.','Мелко нашинкуйте зелень или капусту.','Смешайте йогурт или масло с лимонным соком.','Заправьте салат непосредственно перед подачей.']},
+    {id:'meatballs',name:'Домашние тефтели',emoji:'🍲',time:40,diff:'Средне',desc:'Нежные тефтели в томатном соусе.',bg:'#eee5dd',ing:[['Фарш',['фарш']],['Рис',['рис']],['Лук',['лук']],['Помидоры',['помидор','томат']]],steps:['Смешайте фарш с промытым рисом и частью лука.','Сформируйте небольшие шарики.','Обжарьте оставшийся лук, добавьте томаты и немного воды.','Выложите тефтели в соус и тушите до полной готовности.']},
+    {id:'fritters',name:'Кабачковые оладьи',emoji:'🥞',time:20,diff:'Легко',desc:'Нежные овощные оладьи с хрустящей корочкой.',bg:'#e9eee2',ing:[['Яйца',['яйц']],['Сыр',['сыр']],['Мука',['мука']],['Зелень',['зелень','салат']]],steps:['Натрите кабачок, слегка отожмите лишнюю жидкость.','Добавьте яйцо, муку, зелень и специи.','Выкладывайте ложкой на разогретую сковороду.','Обжарьте с двух сторон до золотистого цвета.']},
+    {id:'tuna',name:'Тёплый салат с рыбой',emoji:'🥗',time:18,diff:'Легко',desc:'Тёплые овощи и нежная рыба для лёгкого ужина.',bg:'#e7eee9',ing:[['Рыба',['рыб','лосос','форел']],['Картофель',['картоф']],['Огурцы',['огур']],['Зелень',['зелень','салат']]],steps:['Отварите картофель до готовности и нарежьте.','Приготовьте рыбу на сковороде или в духовке.','Смешайте овощи и зелень.','Добавьте рыбу, масло и лимонный сок.']},
+    {id:'frenchtoast',name:'Французские тосты',emoji:'🍞',time:10,diff:'Легко',desc:'Сладкий завтрак из хлеба, яйца и молока.',bg:'#f2eadc',ing:[['Хлеб',['хлеб']],['Яйца',['яйц']],['Молоко',['молок']],['Банан',['банан']]],steps:['Взбейте яйцо с молоком и щепоткой сахара.','Обмакните ломтики хлеба в смесь.','Обжарьте на сливочном масле с двух сторон.','Подавайте с бананом или ягодами.']},
+    {id:'creamsoup',name:'Сливочный овощной суп',emoji:'🍵',time:30,diff:'Средне',desc:'Нежный суп-пюре из овощей и молока.',bg:'#e8eee5',ing:[['Картофель',['картоф']],['Морковь',['морков']],['Лук',['лук']],['Молоко',['молок']]],steps:['Нарежьте овощи и залейте водой.','Варите до мягкости овощей.','Слейте часть бульона, добавьте молоко.','Измельчите блендером до кремовой текстуры.']},
+    {id:'greek',name:'Греческий салат',emoji:'🫒',time:12,diff:'Легко',desc:'Овощи, сыр и простая средиземноморская заправка.',bg:'#e5eee7',ing:[['Помидоры',['помидор','томат']],['Огурцы',['огур']],['Перец',['перец']],['Сыр',['сыр']]],steps:['Крупно нарежьте помидоры и огурцы.','Добавьте перец и сыр кубиками.','Заправьте оливковым маслом.','Добавьте орегано и аккуратно перемешайте.']},
+    {id:'bakedchicken',name:'Курица в духовке',emoji:'🍗',time:45,diff:'Средне',desc:'Сочная курица с простыми специями и овощами.',bg:'#eee8dd',ing:[['Куриное филе',['куриц']],['Картофель',['картоф']],['Морковь',['морков']],['Лук',['лук']]],steps:['Разогрейте духовку до 200 °C.','Нарежьте овощи и курицу, смешайте со специями и маслом.','Выложите в форму одним слоем.','Запекайте до полной готовности курицы и мягкости овощей.']},
+    {id:'ricepudding',name:'Молочная рисовая каша',emoji:'🥣',time:25,diff:'Легко',desc:'Тёплый сливочный завтрак из риса и молока.',bg:'#f1ecdf',ing:[['Рис',['рис']],['Молоко',['молок']],['Масло',['масло']],['Банан',['банан']]],steps:['Промойте рис и залейте водой.','Когда вода почти впитается, добавьте молоко.','Варите на слабом огне, помешивая, до мягкости.','Добавьте масло и подавайте с бананом.']},
+    {id:'wrap',name:'Домашний ролл',emoji:'🌯',time:15,diff:'Легко',desc:'Быстрый ролл с курицей, овощами и соусом.',bg:'#eee9df',ing:[['Куриное филе',['куриц']],['Огурцы',['огур']],['Помидоры',['помидор','томат']],['Сыр',['сыр']]],steps:['Приготовьте курицу до полной готовности и нарежьте.','Нарежьте овощи и натрите сыр.','Выложите начинку на лаваш, добавьте соус.','Плотно сверните и слегка подрумяньте на сухой сковороде.']},
+    {id:'applebake',name:'Запечённые яблоки',emoji:'🍎',time:25,diff:'Легко',desc:'Простой тёплый десерт с корицей.',bg:'#f1e8df',ing:[['Яблоки',['яблок']],['Творог',['творог']],['Мёд',['мёд']]],steps:['Разрежьте яблоки пополам и удалите сердцевину.','Наполните творогом и добавьте немного мёда.','Посыпьте корицей.','Запекайте при 180 °C около 15–20 минут до мягкости.']},
+    {id:'omelettecheese',name:'Сырный завтрак',emoji:'🧀',time:12,diff:'Легко',desc:'Быстрый горячий завтрак из яиц и сыра.',bg:'#f0eadc',ing:[['Яйца',['яйц']],['Сыр',['сыр']],['Молоко',['молок']],['Зелень',['зелень','салат']]],steps:['Взбейте яйца с молоком.','Вылейте на сковороду на слабом огне.','Добавьте сыр и зелень.','Готовьте под крышкой до схватывания омлета.']}
   ];
   function seed() {
     const now=iso(new Date());
@@ -138,6 +153,89 @@
     if(state.shopping.some(x=>x.name.toLocaleLowerCase('ru-RU')===clean.toLocaleLowerCase('ru-RU')&&!x.done)){showToast('Этот продукт уже есть в списке');return;}
     state.shopping.push({id:id(),name:clean,done:false});save();renderShopping();$('#shopping-input').value='';showToast('Добавлено в список покупок');
   }
+
+  let barcodeStream=null, barcodeFrame=null, scannedProduct=null;
+  function openProfile(){ $('#profile-products').textContent=state.products.length;$('#profile-shopping').textContent=state.shopping.filter(x=>!x.done).length;$('#profile-recipes').textContent=recipes.length;openModal('profile-modal');}
+  function guessCategory(name){return productInfo(name)?.cat||'other';}
+  function addImportedProduct(name,source){
+    const clean=name.trim().replace(/^[-•*\d.)\s]+/,'').replace(/\s{2,}/g,' ');
+    if(clean.length<2||clean.length>65||/^\d+[.,]?\d*\s*(₽|р|руб)/i.test(clean))return false;
+    const cat=guessCategory(clean),info=productInfo(clean),now=iso(new Date()),days=info?.days||({dairy:5,meat:2,vegetables:5,other:7}[cat]||7);
+    state.products.push({id:id(),name:clean,category:cat,quantity:1,unit:'шт.',storage:'fridge',purchased:now,expiry:addDays(now,days),opened:false,source});
+    return true;
+  }
+  async function readReceipt(file){
+    const status=$('#receipt-progress'),textarea=$('#receipt-lines');
+    if(!file)return;
+    if(file.type==='application/pdf'){status.textContent='PDF пока не распознаётся напрямую. Сделайте скриншот чека или загрузите фото.';return;}
+    if(!window.Tesseract){status.textContent='Модуль распознавания не загрузился. Проверьте интернет и попробуйте ещё раз.';return;}
+    status.textContent='Распознаём чек. Это может занять до минуты…';
+    try{
+      const result=await Tesseract.recognize(file,'rus+eng',{logger:m=>{if(m.status==='recognizing text')status.textContent='Распознавание: '+Math.round((m.progress||0)*100)+'%';}});
+      const lines=result.data.text.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.length>2);
+      const ignored=/^(итого|сумма|налич|карта|сдача|скидка|ндс|кассир|чек|спасибо|покупатель|адрес|инн|телефон|дата|время|продажа|оплата|qr|руб|₽)/i;
+      const candidates=lines.filter(x=>!ignored.test(x)&&/[а-яёa-z]{3,}/i.test(x)&&!/^\d+[\s.,-]*$/.test(x)).map(x=>x.replace(/\s+\d+[.,]\d{2}\s*₽?$/,'').replace(/\s{2,}/g,' ').trim()).filter(x=>x.length>2);
+      textarea.value=[...new Set(candidates)].slice(0,40).join('\n');
+      status.textContent='Готово. Найдено строк: '+candidates.length+'. Удалите цены, скидки и лишние строки, затем импортируйте.';
+    }catch(err){status.textContent='Не удалось распознать чек. Попробуйте более чёткое фото.';console.error(err);}
+  }
+  async function lookupBarcode(code){
+    const result=$('#barcode-result'),add=$('#add-barcode-product');
+    result.textContent='Ищем продукт в базе…';add.classList.add('hidden');scannedProduct=null;
+    if(!/^\d{8,14}$/.test(code)){result.textContent='Проверьте штрихкод: обычно это 8–14 цифр.';return;}
+    try{
+      const response=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json');
+      if(!response.ok)throw new Error('lookup failed');
+      const data=await response.json(),p=data.product;
+      if(data.status!==1||!p){result.textContent='В базе не найдено. Можно добавить продукт вручную по названию.';return;}
+      const name=p.product_name_ru||p.product_name||p.generic_name_ru||p.generic_name||'Продукт по штрихкоду';
+      scannedProduct={name,code,brand:p.brands||'',category:p.categories_tags?.[0]||''};
+      result.innerHTML='<strong>'+esc(name)+'</strong>'+(p.brands?'<br>'+esc(p.brands):'')+'<br><span class="field-hint">Срок годности база обычно не возвращает. Его нужно указать по упаковке.</span>';
+      add.classList.remove('hidden');
+    }catch(err){result.textContent='Не получилось связаться с базой продуктов. Проверьте интернет или введите название вручную.';}
+  }
+  async function stopScanner(){
+    if(barcodeFrame)cancelAnimationFrame(barcodeFrame);barcodeFrame=null;
+    if(barcodeStream){barcodeStream.getTracks().forEach(t=>t.stop());barcodeStream=null;}
+    const video=$('#barcode-video');if(video)video.srcObject=null;
+  }
+  async function scanFrame(){
+    if(!barcodeStream)return;
+    const video=$('#barcode-video');
+    try{
+      const codes=await window.__freshBarcodeDetector.detect(video);
+      if(codes.length&&codes[0].rawValue){$('#barcode-input').value=codes[0].rawValue;await stopScanner();lookupBarcode(codes[0].rawValue);return;}
+    }catch(e){}
+    barcodeFrame=requestAnimationFrame(scanFrame);
+  }
+  async function startScanner(){
+    if(!('BarcodeDetector' in window)){showToast('Сканирование камерой не поддерживается этим браузером. Введите код вручную.');return;}
+    try{
+      const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','qr_code','data_matrix']});
+      window.__freshBarcodeDetector=detector;
+      barcodeStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+      const video=$('#barcode-video');video.srcObject=barcodeStream;video.classList.remove('hidden');$('#barcode-placeholder').classList.add('hidden');await video.play();scanFrame();
+    }catch(e){showToast('Нет доступа к камере. Разрешите камеру или введите код вручную.');await stopScanner();}
+  }
+  $('#profile-button').addEventListener('click',openProfile);
+  $('#profile-data-button').addEventListener('click',()=>{closeModal();$('#storage-info-button').click();});
+  $('#receipt-button').addEventListener('click',()=>{ $('#receipt-file').value='';$('#receipt-lines').value='';$('#receipt-progress').textContent='Поддерживаются изображения. Для PDF потребуется скриншот или фото страницы.';openModal('receipt-modal');});
+  $('#receipt-file').addEventListener('change',e=>readReceipt(e.target.files[0]));
+  $('#import-receipt-button').addEventListener('click',()=>{
+    const lines=$('#receipt-lines').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);let count=0;
+    lines.forEach(x=>{if(addImportedProduct(x,'receipt'))count++;});
+    if(!count){showToast('Не нашли названий продуктов. Проверьте список.');return;}
+    state.demo=false;save();render();closeModal();showToast('Добавлено продуктов: '+count);
+  });
+  $('#barcode-button').addEventListener('click',()=>{scannedProduct=null;$('#barcode-input').value='';$('#barcode-result').textContent='После распознавания попробуем найти название в открытой базе Open Food Facts.';$('#add-barcode-product').classList.add('hidden');$('#barcode-video').classList.add('hidden');$('#barcode-placeholder').classList.remove('hidden');openModal('barcode-modal');});
+  $('#start-scan-button').addEventListener('click',startScanner);
+  $('#stop-scan-button').addEventListener('click',stopScanner);
+  $('#lookup-barcode-button').addEventListener('click',()=>lookupBarcode($('#barcode-input').value.trim()));
+  $('#add-barcode-product').addEventListener('click',()=>{
+    if(!scannedProduct)return;const p=scannedProduct;addImportedProduct(p.name,'barcode');state.demo=false;save();render();stopScanner();closeModal();showToast('Добавлен продукт: '+p.name+'. Проверьте срок годности.');
+  });
+  const originalClose=closeModal;
+
   document.addEventListener('click',e=>{
     const nav=e.target.closest('[data-nav]');if(nav){e.preventDefault();navigate(nav.dataset.nav);return;}
     if(e.target.closest('[data-open-add]')){openAdd();return;}
@@ -170,6 +268,7 @@
   $('#today-date').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
   $('#footer-year').textContent=new Date().getFullYear();
   $$('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal();}));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){stopScanner();closeModal();}});
+  $('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id==='barcode-modal')stopScanner();}));
   render();save();
 })();
