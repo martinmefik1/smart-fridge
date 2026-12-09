@@ -65,3 +65,23 @@ button.feature-launch:hover{transform:translateY(-3px);box-shadow:0 12px 28px rg
 @media(max-width:1100px){.feature-launch-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:700px){.feature-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:18px 0 12px}.feature-launch-grid button.feature-launch{min-height:116px!important;padding:13px!important}.feature-launch-grid button.feature-launch strong{font-size:11px!important}.notification-setup{align-items:flex-start!important;padding:12px!important}.notification-setup .button{white-space:nowrap!important}}
 @media(max-width:380px){.feature-launch-grid{grid-template-columns:1fr!important}}
+
+/* Online recipes and structured meal planner */
+.recipe-search-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 8px}
+.recipe-search-tools .search-box{max-width:420px}
+.recipe-visual.image-visual{height:185px;background:#eef2e8}
+.image-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.online-recipe-card .recipe-card-body{min-height:105px}
+.recipe-detail-image{width:100%;max-height:260px;object-fit:cover;border-radius:13px;margin-bottom:12px}
+.online-instructions{white-space:pre-line;font-size:11px;line-height:1.8;color:#657165}
+.planner-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.planner-settings .field-label{margin:0}
+.planner-settings select,.planner-settings input{width:100%;height:41px;border:1px solid #e5eae2;border-radius:8px;padding:0 11px;background:#fff;color:#344236;font-size:11px}
+.plan-day{display:grid;align-items:stretch;gap:10px}
+.plan-day>strong{font-size:12px}
+.plan-meal{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;border-top:1px solid #edf0e9;padding-top:9px}
+.plan-meal small{font-size:10px;color:#899487}
+.plan-meal-link{border:0;background:none;padding:0;text-align:left;color:#315c43;font-size:11px;font-weight:700}
+.chef-controls .checkbox-field{margin:10px 0 17px}
+.online-loading{padding:12px;color:#788677;font-size:11px}
+@media(max-width:700px){.planner-settings{grid-template-columns:1fr}.recipe-search-tools .search-box{flex-basis:100%;max-width:none}.recipe-search-tools .button{flex:1}.recipe-visual.image-visual{height:125px}}
