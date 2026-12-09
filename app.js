@@ -179,9 +179,9 @@
       status.textContent='Готово. Найдено строк: '+candidates.length+'. Удалите цены, скидки и лишние строки, затем импортируйте.';
     }catch(err){status.textContent='Не удалось распознать чек. Попробуйте более чёткое фото.';console.error(err);}
   }
-  async function lookupBarcode(code){
+  async function lookupBarcode(code,detectedExpiry=null){
     const result=$('#barcode-result'),add=$('#add-barcode-product');
-    result.textContent='Ищем продукт в базе…';add.classList.add('hidden');scannedProduct=null;
+    result.textContent='Ищем продукт в базе…';add.classList.add('hidden');scannedProduct=null;if(detectedExpiry)$('#barcode-expiry').value=detectedExpiry;
     if(!/^\d{8,14}$/.test(code)){result.textContent='Проверьте штрихкод: обычно это 8–14 цифр.';return;}
     try{
       const response=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json');
@@ -204,7 +204,7 @@
     const video=$('#barcode-video');
     try{
       const codes=await window.__freshBarcodeDetector.detect(video);
-      if(codes.length&&codes[0].rawValue){$('#barcode-input').value=codes[0].rawValue;await stopScanner();lookupBarcode(codes[0].rawValue);return;}
+      if(codes.length&&codes[0].rawValue){const raw=codes[0].rawValue;let gtin=raw,expiry=null;const match=raw.match(/17(\d{2})(\d{2})(\d{2})/);if(match){const mm=Number(match[2]),dd=Number(match[3]);if(mm>=1&&mm<=12&&dd>=1&&dd<=31)expiry='20'+match[1]+'-'+match[2]+'-'+match[3];}const productCode=raw.match(/01(\d{14})/);if(productCode)gtin=productCode[1];$('#barcode-input').value=gtin;$('#barcode-expiry').value=expiry||'';await stopScanner();lookupBarcode(gtin,expiry);return;}
     }catch(e){}
     barcodeFrame=requestAnimationFrame(scanFrame);
   }
@@ -227,12 +227,12 @@
     if(!count){showToast('Не нашли названий продуктов. Проверьте список.');return;}
     state.demo=false;save();render();closeModal();showToast('Добавлено продуктов: '+count);
   });
-  $('#barcode-button').addEventListener('click',()=>{scannedProduct=null;$('#barcode-input').value='';$('#barcode-result').textContent='После распознавания попробуем найти название в открытой базе Open Food Facts.';$('#add-barcode-product').classList.add('hidden');$('#barcode-video').classList.add('hidden');$('#barcode-placeholder').classList.remove('hidden');openModal('barcode-modal');});
+  $('#barcode-button').addEventListener('click',()=>{scannedProduct=null;$('#barcode-input').value='';$('#barcode-expiry').value='';$('#barcode-result').textContent='После распознавания попробуем найти название в открытой базе Open Food Facts.';$('#add-barcode-product').classList.add('hidden');$('#barcode-video').classList.add('hidden');$('#barcode-placeholder').classList.remove('hidden');openModal('barcode-modal');});
   $('#start-scan-button').addEventListener('click',startScanner);
   $('#stop-scan-button').addEventListener('click',stopScanner);
   $('#lookup-barcode-button').addEventListener('click',()=>lookupBarcode($('#barcode-input').value.trim()));
   $('#add-barcode-product').addEventListener('click',()=>{
-    if(!scannedProduct)return;const p=scannedProduct;addImportedProduct(p.name,'barcode');state.demo=false;save();render();stopScanner();closeModal();showToast('Добавлен продукт: '+p.name+'. Проверьте срок годности.');
+    if(!scannedProduct)return;const p=scannedProduct;addImportedProduct(p.name,'barcode');const manualExpiry=$('#barcode-expiry').value;if(manualExpiry&&manualExpiry>=iso(new Date()))state.products[state.products.length-1].expiry=manualExpiry;state.demo=false;save();render();stopScanner();closeModal();showToast('Добавлен продукт: '+p.name+'. Проверьте срок годности.');
   });
   const originalClose=closeModal;
 
