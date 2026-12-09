@@ -59,7 +59,10 @@
       let pool=meals;
       if(pool.length<7){const raw=await Promise.all(Array.from({length:8},()=>request(API+'/random.php')));pool=raw.flat().filter((m,i,a)=>a.findIndex(x=>x.idMeal===m.idMeal)===i).map(normalize);meals=pool;}
       if(pool.length<3)throw new Error('Not enough recipes');
-      const days=Array.from({length:7},(_,i)=>({'Завтрак':pool[(i*3)%pool.length],'Обед':pool[(i*3+1)%pool.length],'Ужин':pool[(i*3+2)%pool.length]}));
+      const goal=$('#plan-goal')?.value||'balanced';
+      const focus={protein:['chicken','beef','fish','seafood','egg','pork'],carbs:['pasta','rice','potato','bread','noodle'],lowcarb:['salad','seafood','fish','chicken','vegetable'],lean:['salad','seafood','fish','chicken','vegetable'],gain:['beef','pasta','rice','chicken','potato']}[goal]||[];
+      const ranked=pool.slice().sort((a,b)=>{const score=m=>{const t=(m.name+' '+m.category+' '+m.ingredients.map(x=>x.name).join(' ')).toLowerCase();return focus.reduce((n,k)=>n+(t.includes(k)?1:0),0);};return score(b)-score(a);});
+      const days=Array.from({length:7},(_,i)=>({'Завтрак':ranked[(i*3)%ranked.length],'Обед':ranked[(i*3+1)%ranked.length],'Ужин':ranked[(i*3+2)%ranked.length]}));
       const state=getState();state.plan=days.map(d=>({meals:{Завтрак:d['Завтрак'],Обед:d['Обед'],Ужин:d['Ужин']},goal:$('#plan-goal')?.value||'balanced',calories:Number($('#plan-calories')?.value)||2000,servings:Number($('#plan-servings')?.value)||2}));saveState(state);renderPlan(days);toast('Составлено меню: 7 дней, 21 приём пищи');
     }catch(e){toast('Не удалось составить меню. Попробуйте ещё раз.');}
     finally{if(button){button.disabled=false;button.textContent='Составить меню на 7 дней';}}
