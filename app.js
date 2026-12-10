@@ -171,7 +171,7 @@
   }
   function removeProduct(pid,used){
     const p=state.products.find(x=>x.id===pid);if(!p)return;
-    if(used){state.used=state.used||[];state.used.push({name:p.name,at:iso(new Date()),quantity:p.quantity,unit:p.unit});}
+    if(used){state.used=state.used||[];state.used.push({name:p.name,at:iso(new Date()),quantity:p.quantity,unit:p.unit});p.history=p.history||[];p.history.push({action:'Использован',at:new Date().toLocaleString('ru-RU'),note:'Списано: '+p.quantity+' '+p.unit});}
     state.products=state.products.filter(x=>x.id!==pid);state.demo=false;save();render();showToast(used?'«'+p.name+'» отмечен как использованный':'Продукт удалён');
   }
   function openRecipe(rid){
@@ -308,7 +308,6 @@
   $('#hero-recipe-button').addEventListener('click',()=>{navigate('recipes');const r=recipeMatches()[0];if(r)openRecipe(r.id);else showToast('Добавьте продукты, чтобы подобрать рецепт');});
   $('#notification-button').addEventListener('click',()=>{const n=state.products.filter(p=>daysLeft(p.expiry)<=3).length;if(!n)showToast('Срочных продуктов пока нет');else{navigate('fridge');showToast('Внимание: '+n+' продукт(а) требуют внимания');}});
   $('#subscribe-button').addEventListener('click',()=>showToast('Оплата появится после подключения сервера. Демо-доступ можно включить ниже.'));
-  $('#enable-demo-pro')?.addEventListener('click',enableDemoPro);
   $('#yearly-button').addEventListener('click',()=>showToast('Годовой тариф будет доступен после запуска оплаты'));
   $('#storage-info-button').addEventListener('click',()=>alert('Сейчас данные сохраняются только в локальном хранилище этого браузера на этом устройстве. Они не синхронизируются с другими устройствами и не отправляются на сервер. Не очищайте данные сайта, если хотите сохранить список. Для аккаунтов, общей базы и оплаты потребуется серверная часть.'));
   $('#today-date').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
