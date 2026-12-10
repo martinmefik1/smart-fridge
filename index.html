@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <div class="app-shell">
@@ -185,6 +185,8 @@
     </div>
   </div>
 
+  <div class="modal-backdrop hidden" id="home-modal" role="dialog" aria-modal="true" aria-labelledby="home-modal-title"><div class="modal-card compact-modal"><div class="modal-head"><div><div class="eyebrow">НОВОЕ ПРОСТРАНСТВО</div><h2 id="home-modal-title">Добавить дом</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><p class="muted">У каждого дома будут свои продукты, покупки и планы.</p><label class="field-label">Название дома<input id="new-home-name" maxlength="35" placeholder="Например, Дача" autocomplete="off"></label><div class="modal-actions"><button class="button button-outline" data-close-modal>Отмена</button><button class="button button-primary" id="create-home-confirm">Создать дом</button></div></div></div>
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="modal-card compact-modal"><div class="modal-head"><div><div class="eyebrow">ПОДТВЕРЖДЕНИЕ</div><h2 id="confirm-title">Подтвердите действие</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><p class="muted" id="confirm-message"></p><div class="modal-actions"><button class="button button-outline" data-close-modal>Отмена</button><button class="button button-primary danger-button" id="confirm-action">Удалить</button></div></div></div>
   <div class="modal-backdrop hidden" id="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="product-detail-title"><div class="modal-card recipe-modal-card"><div class="modal-head"><div><div class="eyebrow">КАРТОЧКА ПРОДУКТА</div><h2 id="product-detail-title">Продукт</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><div id="product-detail-content"></div></div></div>
 
   <div class="modal-backdrop hidden" id="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
@@ -225,7 +227,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js?v=7"></script>
-  <script src="enhancements.js?v=4"></script>
+  <script src="app.js?v=8"></script>
+  <script src="enhancements.js?v=5"></script>
 </body>
 </html>
