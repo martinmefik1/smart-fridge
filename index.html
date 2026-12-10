@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <div class="app-shell">
@@ -185,6 +185,8 @@
     </div>
   </div>
 
+  <div class="modal-backdrop hidden" id="edit-product-modal" role="dialog" aria-modal="true" aria-labelledby="edit-product-title"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">КАРТОЧКА ПРОДУКТА</div><h2 id="edit-product-title">Изменить продукт</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><input type="hidden" id="edit-product-id"><div class="form-grid"><label class="field-label">Бренд<input id="edit-product-brand" placeholder="Название производителя"></label><label class="field-label">Количество<input id="edit-product-quantity" type="number" min="0.1" step="0.1" required></label><label class="field-label full-field">Состав<textarea id="edit-product-ingredients" rows="3" placeholder="Состав продукта"></textarea></label><label class="field-label full-field">Место хранения<select id="edit-product-storage"><option value="fridge">Холодильник</option><option value="freezer">Морозилка</option><option value="pantry">Шкаф</option></select></label></div><div class="modal-actions"><button class="button button-outline" data-close-modal>Отмена</button><button class="button button-primary" id="save-product-details">Сохранить</button></div></div></div>
+  <div class="modal-backdrop hidden" id="storage-info-modal" role="dialog" aria-modal="true" aria-labelledby="storage-info-title"><div class="modal-card compact-modal"><div class="modal-head"><div><div class="eyebrow">ВАЖНАЯ ИНФОРМАЦИЯ</div><h2 id="storage-info-title">Где хранятся данные?</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><p class="muted">Сейчас продукты и покупки сохраняются только в этом браузере на этом устройстве. Они не синхронизируются с другими устройствами и не отправляются на сервер.</p><p class="muted">Не очищайте данные сайта, если хотите сохранить список. Для аккаунтов, общей семейной базы и оплаты потребуется серверная часть.</p><div class="modal-actions"><button class="button button-primary" data-close-modal>Понятно</button></div></div></div>
   <div class="modal-backdrop hidden" id="home-modal" role="dialog" aria-modal="true" aria-labelledby="home-modal-title"><div class="modal-card compact-modal"><div class="modal-head"><div><div class="eyebrow">НОВОЕ ПРОСТРАНСТВО</div><h2 id="home-modal-title">Добавить дом</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><p class="muted">У каждого дома будут свои продукты, покупки и планы.</p><label class="field-label">Название дома<input id="new-home-name" maxlength="35" placeholder="Например, Дача" autocomplete="off"></label><div class="modal-actions"><button class="button button-outline" data-close-modal>Отмена</button><button class="button button-primary" id="create-home-confirm">Создать дом</button></div></div></div>
   <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="modal-card compact-modal"><div class="modal-head"><div><div class="eyebrow">ПОДТВЕРЖДЕНИЕ</div><h2 id="confirm-title">Подтвердите действие</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><p class="muted" id="confirm-message"></p><div class="modal-actions"><button class="button button-outline" data-close-modal>Отмена</button><button class="button button-primary danger-button" id="confirm-action">Удалить</button></div></div></div>
   <div class="modal-backdrop hidden" id="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="product-detail-title"><div class="modal-card recipe-modal-card"><div class="modal-head"><div><div class="eyebrow">КАРТОЧКА ПРОДУКТА</div><h2 id="product-detail-title">Продукт</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><div id="product-detail-content"></div></div></div>
@@ -227,7 +229,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js?v=8"></script>
-  <script src="enhancements.js?v=5"></script>
+  <script src="app.js?v=9"></script>
+  <script src="enhancements.js?v=6"></script>
 </body>
 </html>
