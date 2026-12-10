@@ -4,10 +4,20 @@
   const $=s=>document.querySelector(s);
   const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let meals=[];
+
+  const titleRu={"Arrabiata":"Паста арраббиата","Chicken Handi":"Курица в сливочном соусе","Chicken Tikka Masala":"Курица тикка масала","Beef and Mustard Pie":"Пирог с говядиной","Chickpea Fajitas":"Фахитас с нутом","Apple & Blackberry Crumble":"Яблочно-ежевичный крамбл","Banana Pancakes":"Банановые оладьи","Beef stroganoff":"Бефстроганов","Fish pie":"Рыбный пирог","French Onion Soup":"Французский луковый суп","Lasagne":"Домашняя лазанья","Mushroom soup":"Грибной суп","Potato Salad":"Картофельный салат","Spaghetti Bolognese":"Спагетти болоньезе","Tomato & Basil Soup":"Томатный суп с базиликом","Classic Tiramisu":"Классический тирамису","Creamy Tomato Soup":"Сливочный томатный суп","Salmon Avocado Salad":"Салат с лососем и авокадо"};
+  const wordRu={"chicken":"курица","beef":"говядина","pork":"свинина","fish":"рыба","salmon":"лосось","tuna":"тунец","shrimp":"креветки","egg":"яйцо","eggs":"яйца","milk":"молоко","cream":"сливки","cheese":"сыр","butter":"сливочное масло","yogurt":"йогурт","rice":"рис","pasta":"макароны","spaghetti":"спагетти","potato":"картофель","potatoes":"картофель","tomato":"помидор","tomatoes":"помидоры","onion":"лук","garlic":"чеснок","carrot":"морковь","pepper":"перец","salt":"соль","olive oil":"оливковое масло","flour":"мука","sugar":"сахар","lemon":"лимон","parsley":"петрушка","basil":"базилик","mushroom":"грибы","mushrooms":"грибы","bread":"хлеб","cucumber":"огурец","spinach":"шпинат","broccoli":"брокколи","beans":"фасоль","apple":"яблоко","banana":"банан","water":"вода","stock":"бульон","vegetable":"овощи","cabbage":"капуста","sour cream":"сметана"};
+  function translateWords(value){let s=String(value||"");Object.keys(wordRu).sort((a,b)=>b.length-a.length).forEach(k=>{s=s.replace(new RegExp("\\b"+k+"\\b","gi"),wordRu[k]);});return s;}
+  async function translateText(value){
+    const source=String(value||"").trim();if(!source)return "";const key="svezho.translation."+source.slice(0,120);
+    try{const cached=localStorage.getItem(key);if(cached)return cached;}catch(e){}
+    try{const chunks=source.match(/[\\s\\S]{1,430}/g)||[source],out=[];for(const chunk of chunks){const response=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(chunk)+"&langpair=en|ru");if(!response.ok)throw new Error("translation");const data=await response.json();out.push(data.responseData?.translatedText||chunk);}const translated=out.join("");try{localStorage.setItem(key,translated);}catch(e){}return translated;}catch(e){return translateWords(source);}
+  }
+
   function normalize(m){
     const ingredients=[];
     for(let i=1;i<=20;i++){const name=(m['strIngredient'+i]||'').trim(),measure=(m['strMeasure'+i]||'').trim();if(name)ingredients.push({name,measure});}
-    return {id:String(m.idMeal),name:m.strMeal||'Блюдо',image:m.strMealThumb||'',category:m.strCategory||'',area:m.strArea||'',instructions:m.strInstructions||'',ingredients};
+    return {id:String(m.idMeal),name:titleRu[m.strMeal]||m.strMeal||'Блюдо',image:m.strMealThumb||'',category:m.strCategory||'',area:m.strArea||'',instructions:m.strInstructions||'',ingredients};
   }
   function card(m){
     return '<article class="recipe-card online-recipe-card"><div class="recipe-visual image-visual"><img src="'+esc(m.image)+'" alt="'+esc(m.name)+'" loading="lazy"><span class="match-badge">Онлайн-рецепт</span></div><div class="recipe-card-body"><h3>'+esc(m.name)+'</h3><p class="recipe-description">'+esc([m.category,m.area].filter(Boolean).join(' · '))+'</p><button class="text-button" data-online-meal="'+esc(m.id)+'">Открыть рецепт →</button></div></article>';
@@ -41,8 +51,8 @@
     title.textContent='Загружаем рецепт…';body.innerHTML='<p>Получаем ингредиенты и способ приготовления.</p>';backdrop.classList.remove('hidden');document.body.style.overflow='hidden';
     try{
       const data=await request(API+'/lookup.php?i='+encodeURIComponent(id));if(!data[0])throw new Error('No recipe');
-      const m=normalize(data[0]);title.textContent=m.name;
-      body.innerHTML='<img class="recipe-detail-image" src="'+esc(m.image)+'" alt="'+esc(m.name)+'"><div class="recipe-modal-meta"><span>'+esc(m.category)+'</span><span>'+esc(m.area)+'</span><span>Источник: TheMealDB</span></div><div class="recipe-modal-content"><h3>Ингредиенты</h3><ul class="ingredient-list">'+m.ingredients.map(x=>'<li>'+esc(x.name)+(x.measure?' — '+esc(x.measure):'')+'</li>').join('')+'</ul><h3>Приготовление</h3><div class="online-instructions">'+esc(m.instructions)+'</div><p class="field-hint">Рецепт и фотография предоставлены TheMealDB.</p></div><div class="recipe-modal-actions"><button class="button button-outline" data-close-modal>Закрыть</button></div>';
+      const m=normalize(data[0]);title.textContent=m.name;body.innerHTML='<p class="online-loading">Переводим рецепт на русский…</p>';const translated=await translateText(m.instructions);const translatedIngredients=m.ingredients.map(x=>({name:translateWords(x.name),measure:translateWords(x.measure)}));
+      body.innerHTML='<img class="recipe-detail-image" src="'+esc(m.image)+'" alt="'+esc(m.name)+'"><div class="recipe-modal-meta"><span>'+esc(translateWords(m.category))+'</span><span>'+esc(translateWords(m.area))+'</span><span>Источник: TheMealDB</span></div><div class="recipe-modal-content"><h3>Ингредиенты</h3><ul class="ingredient-list">'+translatedIngredients.map(x=>'<li>'+esc(x.name)+(x.measure?' — '+esc(x.measure):'')+'</li>').join('')+'</ul><h3>Приготовление</h3><div class="online-instructions">'+esc(translated)+'</div><p class="field-hint">Перевод автоматический, поэтому проверьте меры и формулировки. Источник: TheMealDB.</p></div><div class="recipe-modal-actions"><button class="button button-outline" data-close-modal>Закрыть</button></div>';
     }catch(e){body.innerHTML='<p>Не удалось загрузить рецепт. Попробуйте ещё раз.</p>';}
   }
   function toast(msg){const el=$('#toast');if(el){el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}}
