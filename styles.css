@@ -85,3 +85,6 @@ button.feature-launch:hover{transform:translateY(-3px);box-shadow:0 12px 28px rg
 .chef-controls .checkbox-field{margin:10px 0 17px}
 .online-loading{padding:12px;color:#788677;font-size:11px}
 @media(max-width:700px){.planner-settings{grid-template-columns:1fr}.recipe-search-tools .search-box{flex-basis:100%;max-width:none}.recipe-search-tools .button{flex:1}.recipe-visual.image-visual{height:125px}}
+
+/* Expanded inventory filters and freezer view */
+#category-filters{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}.filter-chip{white-space:nowrap}.filter-chip[data-filter="freezer"]{border-color:#b9cbd7;background:#edf4f8;color:#315c70}.inventory-summary{line-height:1.6}
