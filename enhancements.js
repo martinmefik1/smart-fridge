@@ -40,7 +40,7 @@
         raw=data.flat();
       } else if(term) raw=await request(API+'/search.php?s='+encodeURIComponent(term));
       else raw=await request(API+'/search.php?f=c');
-      meals=raw.filter((m,i,a)=>a.findIndex(x=>x.idMeal===m.idMeal)===i).map(normalize);
+      meals=await Promise.all(raw.filter((m,i,a)=>a.findIndex(x=>x.idMeal===m.idMeal)===i).map(async m=>{const item=normalize(m);if(!titleRu[m.strMeal])item.name=await translateText(item.name);return item;}));
       if(box){box.querySelectorAll('.online-loading').forEach(x=>x.remove());renderOnline(target);}
       if(!meals.length&&box)box.insertAdjacentHTML('afterbegin','<p class="muted">По запросу ничего не найдено. Попробуйте другое название.</p>');
     }catch(e){if(box){box.querySelectorAll('.online-loading').forEach(x=>x.remove());box.insertAdjacentHTML('afterbegin','<p class="muted">Не удалось связаться с каталогом. Проверьте интернет.</p>');}}
@@ -51,7 +51,7 @@
     title.textContent='Загружаем рецепт…';body.innerHTML='<p>Получаем ингредиенты и способ приготовления.</p>';backdrop.classList.remove('hidden');document.body.style.overflow='hidden';
     try{
       const data=await request(API+'/lookup.php?i='+encodeURIComponent(id));if(!data[0])throw new Error('No recipe');
-      const m=normalize(data[0]);title.textContent=m.name;body.innerHTML='<p class="online-loading">Переводим рецепт на русский…</p>';const translated=await translateText(m.instructions);const translatedIngredients=m.ingredients.map(x=>({name:translateWords(x.name),measure:translateWords(x.measure)}));
+      const m=normalize(data[0]);if(!titleRu[data[0].strMeal])m.name=await translateText(m.name);title.textContent=m.name;body.innerHTML='<p class="online-loading">Переводим рецепт на русский…</p>';const translated=await translateText(m.instructions);const translatedIngredients=m.ingredients.map(x=>({name:translateWords(x.name),measure:translateWords(x.measure)}));
       body.innerHTML='<img class="recipe-detail-image" src="'+esc(m.image)+'" alt="'+esc(m.name)+'"><div class="recipe-modal-meta"><span>'+esc(translateWords(m.category))+'</span><span>'+esc(translateWords(m.area))+'</span><span>Источник: TheMealDB</span></div><div class="recipe-modal-content"><h3>Ингредиенты</h3><ul class="ingredient-list">'+translatedIngredients.map(x=>'<li>'+esc(x.name)+(x.measure?' — '+esc(x.measure):'')+'</li>').join('')+'</ul><h3>Приготовление</h3><div class="online-instructions">'+esc(translated)+'</div><p class="field-hint">Перевод автоматический, поэтому проверьте меры и формулировки. Источник: TheMealDB.</p></div><div class="recipe-modal-actions"><button class="button button-outline" data-close-modal>Закрыть</button></div>';
     }catch(e){body.innerHTML='<p>Не удалось загрузить рецепт. Попробуйте ещё раз.</p>';}
   }
