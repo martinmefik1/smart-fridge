@@ -10,22 +10,20 @@
   const niceDate = s => date(s)?.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','') || 'Не указано';
   const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const id = () => crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random().toString(16).slice(2);
-  const categories = {dairy:'Молочное',meat:'Мясо и рыба',vegetables:'Овощи и фрукты',other:'Другое'};
+  const categories = {dairy:'Молочные продукты',meat:'Мясо',fish:'Рыба и морепродукты',vegetables:'Овощи',fruits:'Фрукты и ягоды',bakery:'Хлеб и выпечка',drinks:'Напитки',other:'Бакалея и другое'};
   const storageNames = {fridge:'Холодильник',freezer:'Морозилка',pantry:'Шкаф'};
-  const categoryEmoji = {dairy:'🥛',meat:'🍗',vegetables:'🥬',other:'🫙'};
+  const categoryEmoji = {dairy:'🥛',meat:'🥩',fish:'🐟',vegetables:'🥬',fruits:'🍎',bakery:'🍞',drinks:'🧃',other:'🫙'};
   const catalog = [
-    {keys:['молоко','кефир','ряженка'],cat:'dairy',emoji:'🥛',days:5},
-    {keys:['йогурт','творог','сметана'],cat:'dairy',emoji:'🥣',days:5},
-    {keys:['сыр'],cat:'dairy',emoji:'🧀',days:14},{keys:['масло'],cat:'dairy',emoji:'🧈',days:20},
-    {keys:['яйц'],cat:'other',emoji:'🥚',days:20},{keys:['куриц','индейк'],cat:'meat',emoji:'🍗',days:2},
-    {keys:['говядин','свинин','мясо'],cat:'meat',emoji:'🥩',days:2},{keys:['фарш'],cat:'meat',emoji:'🥩',days:1},
-    {keys:['рыб','лосос','форел'],cat:'meat',emoji:'🐟',days:2},{keys:['помидор','томат'],cat:'vegetables',emoji:'🍅',days:5},
-    {keys:['огур'],cat:'vegetables',emoji:'🥒',days:5},{keys:['яблок'],cat:'vegetables',emoji:'🍎',days:14},
-    {keys:['банан'],cat:'vegetables',emoji:'🍌',days:5},{keys:['морков'],cat:'vegetables',emoji:'🥕',days:14},
-    {keys:['картоф'],cat:'vegetables',emoji:'🥔',days:21},{keys:['лук'],cat:'vegetables',emoji:'🧅',days:14},
-    {keys:['перец'],cat:'vegetables',emoji:'🫑',days:6},{keys:['салат','зелень','шпинат'],cat:'vegetables',emoji:'🥬',days:4},
-    {keys:['хлеб'],cat:'other',emoji:'🍞',days:4},{keys:['сок'],cat:'other',emoji:'🧃',days:6},
-    {keys:['макарон','рис','гречк'],cat:'other',emoji:'🍚',days:180}
+    {keys:['молоко','кефир','ряженка','простокваша','сливки','йогурт','творог','сметана','сыр','моцарелла','сулугуни'],cat:'dairy',emoji:'🥛',days:5},
+    {keys:['масло сливоч'],cat:'dairy',emoji:'🧈',days:20},
+    {keys:['куриц','индейк','утка','гусь','говядин','свинин','баранин','телятина','фарш','колбас','сосиск','ветчин','бекон'],cat:'meat',emoji:'🥩',days:2},
+    {keys:['рыб','лосос','форел','сельд','скумбр','кревет','кальмар','мидии','краб'],cat:'fish',emoji:'🐟',days:2},
+    {keys:['помидор','томат','огур','морков','картоф','лук','перец','капуст','кабач','баклаж','свекл','редис','чеснок','брокколи','салат','зелень','шпинат','гриб'],cat:'vegetables',emoji:'🥬',days:5},
+    {keys:['яблок','банан','груш','апельс','мандарин','лимон','лайм','виноград','клубник','малин','черник','арбуз','дыня','киви','авокадо','персик','слив'],cat:'fruits',emoji:'🍎',days:5},
+    {keys:['хлеб','батон','лаваш','булоч','пита','торт','пирог','круассан'],cat:'bakery',emoji:'🍞',days:4},
+    {keys:['сок','вода','лимонад','кола','газиров','компот','морс','чай холодный'],cat:'drinks',emoji:'🧃',days:7},
+    {keys:['яйц'],cat:'other',emoji:'🥚',days:20},
+    {keys:['макарон','рис','гречк','овсян','мука','сахар','соль','чечевиц','фасол','горох','нут','консерв','кетчуп','майонез','соус','горчица','мёд','мед'],cat:'other',emoji:'🫙',days:180}
   ];
   const recipes = [
     {id:'omelette',name:'Омлет с овощами',emoji:'🍳',time:15,diff:'Легко',desc:'Нежный омлет с помидорами, сыром и зеленью.',bg:'#f1eadb',ing:[['Яйца',['яйц']],['Молоко',['молок']],['Помидоры',['помидор','томат']],['Сыр',['сыр']],['Зелень',['зелень','салат','шпинат']]],steps:['Взбейте яйца с небольшим количеством молока, добавьте соль и перец.','Нарежьте помидоры и слегка обжарьте их на сковороде.','Влейте яичную смесь, добавьте сыр и готовьте под крышкой на слабом огне.','Посыпьте зеленью и подавайте горячим.']},
@@ -97,7 +95,7 @@
     $('#notification-dot').style.display=exp.length?'block':'none';
   }
   function renderFridge(){
-    const list=sorted(state.products).filter(p=>(filter==='all'||p.category===filter)&&p.name.toLocaleLowerCase('ru-RU').includes(query.toLocaleLowerCase('ru-RU')));
+    const list=sorted(state.products).filter(p=>(filter==='all'||p.category===filter||p.storage===filter)&&p.name.toLocaleLowerCase('ru-RU').includes(query.toLocaleLowerCase('ru-RU')));
     $('#fridge-products').innerHTML=list.map(productCard).join('');
     $('#fridge-products').classList.toggle('hidden',!list.length);$('#fridge-empty').classList.toggle('hidden',!!list.length);
     $('#inventory-summary').textContent=state.demo?'Демонстрационные продукты · '+state.products.length+' позиций. Удалите примеры и добавьте свои.':state.products.length+' продуктов · '+state.products.filter(p=>daysLeft(p.expiry)<=3).length+' требуют внимания';
@@ -161,7 +159,7 @@
   function addImportedProduct(name,source){
     const clean=name.trim().replace(/^[-•*\d.)\s]+/,'').replace(/\s{2,}/g,' ');
     if(clean.length<2||clean.length>65||/^\d+[.,]?\d*\s*(₽|р|руб)/i.test(clean))return false;
-    const cat=guessCategory(clean),info=productInfo(clean),now=iso(new Date()),days=info?.days||({dairy:5,meat:2,vegetables:5,other:7}[cat]||7);
+    const cat=guessCategory(clean),info=productInfo(clean),now=iso(new Date()),days=info?.days||({dairy:5,meat:2,fish:2,vegetables:5,fruits:5,bakery:4,drinks:7,other:14}[cat]||7);
     state.products.push({id:id(),name:clean,category:cat,quantity:1,unit:'шт.',storage:'fridge',purchased:now,expiry:addDays(now,days),opened:false,source});
     return true;
   }
@@ -280,14 +278,14 @@
   function findChefIdeas(){const q=$('#chef-query').value.trim().toLowerCase();const terms=q.split(/[\\s,.;:!?]+/).filter(x=>x.length>2);const ranked=recipeMatches().map(r=>{const text=(r.name+' '+r.desc+' '+r.ing.map(x=>x[0]).join(' ')).toLowerCase();const preference=terms.reduce((n,t)=>n+(text.includes(t)?12:0),0);return {...r,chefScore:r.score+preference};}).sort((a,b)=>b.chefScore-a.chefScore);const result=ranked.slice(0,8);$('#chef-results').innerHTML=result.length?result.map(r=>'<article class="recipe-card"><div class="recipe-visual" style="background:'+r.bg+'"><span class="recipe-emoji">'+r.emoji+'</span><span class="match-badge">'+r.matches.length+'/'+r.ing.length+' ингредиентов дома</span></div><div class="recipe-card-body"><h3>'+esc(r.name)+'</h3><p class="recipe-description">'+esc(r.desc)+'</p><button class="text-button" data-open-recipe="'+r.id+'">Открыть рецепт →</button></div></article>').join(''):'<div class="tool-panel">Пока мало продуктов для подбора. Добавьте запасы или откройте общую книгу рецептов.</div>';}
   async function enableNotifications(){if(!('Notification' in window)){showToast('Этот браузер не поддерживает уведомления');return;}const permission=await Notification.requestPermission();if(permission==='granted'){showToast('Напоминания включены');checkExpiryNotifications();}else showToast('Разрешение на уведомления не получено');}
   function checkExpiryNotifications(){if(!('Notification' in window)||Notification.permission!=='granted')return;const today=iso(new Date());if(localStorage.getItem('svezho.lastExpiryNotice')===today)return;const due=state.products.filter(p=>daysLeft(p.expiry)>=0&&daysLeft(p.expiry)<=2);if(due.length){new Notification('Свежо: проверьте продукты',{body:due.slice(0,4).map(p=>p.name).join(', ')+(due.length>4?' и ещё '+(due.length-4):'')});localStorage.setItem('svezho.lastExpiryNotice',today);}}
-  $('#chef-find').addEventListener('click',findChefIdeas);
+  
   $('#family-form').addEventListener('submit',e=>{e.preventDefault();const name=$('#family-member-name').value.trim();if(!name)return;state.family=state.family||[];if(state.family.some(x=>x.toLowerCase()===name.toLowerCase())){showToast('Этот участник уже добавлен');return;}state.family.push(name);save();$('#family-member-name').value='';renderFamily();});
   $('#generate-plan').addEventListener('click',makePlan);
   $('#plan-to-shopping').addEventListener('click',planMissing);
   $('#basket-refresh').addEventListener('click',renderBasket);
   $('#enable-notifications').addEventListener('click',enableNotifications);
   $('#basket-suggestions').addEventListener('click',e=>{const b=e.target.closest('[data-basket-add]');if(b)addShopping(b.dataset.basketAdd);});
-  document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){const v=n.dataset.nav;if(v==='chef')findChefIdeas();if(v==='family')renderFamily();if(v==='impact')renderImpact();if(v==='basket')renderBasket();if(v==='planner')renderPlan();}});
+  document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){const v=n.dataset.nav;if(v==='family')renderFamily();if(v==='impact')renderImpact();if(v==='basket')renderBasket();if(v==='planner')renderPlan();}});
 
   render();renderFamily();renderImpact();renderBasket();renderPlan();checkExpiryNotifications();save();
 })();
