@@ -88,3 +88,32 @@ button.feature-launch:hover{transform:translateY(-3px);box-shadow:0 12px 28px rg
 
 /* Expanded inventory filters and freezer view */
 #category-filters{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}.filter-chip{white-space:nowrap}.filter-chip[data-filter="freezer"]{border-color:#b9cbd7;background:#edf4f8;color:#315c70}.inventory-summary{line-height:1.6}
+
+/* Multi-home selector */
+.home-switcher{position:relative;display:flex;align-items:center;margin-left:20px;z-index:30}
+.home-switch-button{display:flex;align-items:center;gap:9px;border:1px solid #e1e8dc;border-radius:22px;background:#fff;color:#35533b;padding:9px 13px;font:600 11px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+.home-switch-button span:first-child{font-size:15px}.home-switch-menu{position:absolute;top:calc(100% + 9px);left:0;min-width:190px;padding:7px;background:#fff;border:1px solid #e2e9de;border-radius:14px;box-shadow:0 15px 35px rgba(28,52,34,.14);display:grid;gap:3px}
+.home-switch-menu button{border:0;background:transparent;text-align:left;padding:10px 11px;border-radius:9px;color:#405644;font:600 11px Manrope,sans-serif;cursor:pointer}
+.home-switch-menu button:hover,.home-switch-menu button.selected{background:#eef4e9}.home-switch-menu .add-home-option{border-top:1px solid #edf0e9;border-radius:0;margin-top:4px;padding-top:13px;color:#28543c}.add-home-option small{float:right;color:#a17839}
+.demo-pro-button{margin-top:8px}
+.product-card-photo{overflow:hidden;cursor:pointer;padding:0;display:flex;flex-direction:column}
+.product-photo{height:155px;background:linear-gradient(135deg,#f3f6ef,#e7eee2);display:grid;place-items:center;position:relative;overflow:hidden}
+.product-photo img{width:100%;height:100%;object-fit:cover}
+.product-photo>span{font-size:54px;filter:drop-shadow(0 8px 10px rgba(30,60,35,.12))}
+.product-photo .product-menu{position:absolute;top:10px;right:10px;z-index:2}
+.product-card-info{padding:14px 16px 13px;width:100%;box-sizing:border-box}
+.product-open-hint{display:block;margin-top:8px;color:#96a091;font-size:9px}
+.detail-product-hero{height:210px;border-radius:16px;background:#f1f4ed;display:grid;place-items:center;overflow:hidden;margin-bottom:15px}
+.detail-product-hero img{width:100%;height:100%;object-fit:contain;background:#fff}.detail-product-hero span{font-size:75px}
+.detail-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0 20px}
+.detail-product-grid>div{background:#f5f7f2;border-radius:11px;padding:11px;display:grid;gap:5px}
+.detail-product-grid small,.product-history small{font-size:9px;color:#8a9686}.detail-product-grid strong{font-size:11px;color:#405442}
+#product-detail-content h3{font:700 13px Manrope;color:#36523b;margin:18px 0 8px}
+#product-detail-content>p{font-size:11px;line-height:1.65;color:#6f7d6d;white-space:pre-wrap}
+.nutrition-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.nutrition-grid span{display:grid;gap:5px;padding:10px 7px;background:#f3f6ef;border-radius:10px;text-align:center;font-size:9px;color:#82907e}.nutrition-grid b{font-size:12px;color:#35553d}
+.product-history{display:grid;gap:8px}.product-history>div{display:grid;gap:4px;padding:9px 11px;border-left:2px solid #b5cba7;background:#f6f8f4;border-radius:0 9px 9px 0}.product-history b{font-size:10px;color:#435b45}
+.recipe-source-row{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#f0f4eb;border:1px solid #e2e9dc;border-radius:14px;padding:14px 17px;margin:15px 0 20px}
+.recipe-source-row>div{display:grid;gap:4px}.recipe-source-row strong{font:700 12px Manrope;color:#3b573e}.recipe-source-row small{font-size:10px;color:#82907e;line-height:1.5}
+@media(max-width:850px){.home-switcher{margin-left:8px}.home-switch-button{padding:7px 9px;font-size:10px}.breadcrumbs{display:none}}
+@media(max-width:700px){.home-switcher{margin:0 0 0 auto}.topbar-actions{margin-left:8px}.product-photo{height:125px}.recipe-source-row{align-items:flex-start;flex-direction:column}.recipe-source-row .button{width:100%;justify-content:center}}
+@media(max-width:420px){.home-switch-button span:nth-child(2){max-width:78px;overflow:hidden;text-overflow:ellipsis}.nutrition-grid{grid-template-columns:repeat(2,1fr)}}
