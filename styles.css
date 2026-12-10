@@ -117,3 +117,24 @@ button.feature-launch:hover{transform:translateY(-3px);box-shadow:0 12px 28px rg
 @media(max-width:850px){.home-switcher{margin-left:8px}.home-switch-button{padding:7px 9px;font-size:10px}.breadcrumbs{display:none}}
 @media(max-width:700px){.home-switcher{margin:0 0 0 auto}.topbar-actions{margin-left:8px}.product-photo{height:125px}.recipe-source-row{align-items:flex-start;flex-direction:column}.recipe-source-row .button{width:100%;justify-content:center}}
 @media(max-width:420px){.home-switch-button span:nth-child(2){max-width:78px;overflow:hidden;text-overflow:ellipsis}.nutrition-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Russian recipe cards with real food photography */
+.recipe-visual.image-visual{position:relative;overflow:hidden;background:#e9eee5}
+.recipe-visual.image-visual img{display:block;width:100%;height:100%;min-height:185px;object-fit:cover;transition:transform .35s ease}
+.recipe-card:hover .recipe-visual.image-visual img{transform:scale(1.035)}
+.recipe-modal-hero{height:230px;overflow:hidden;border-radius:15px;background:#eef2e9;margin-bottom:14px}
+.recipe-modal-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.product-photo-icon{background:linear-gradient(145deg,#f2f5ed,#e7eee2)}
+.product-photo-icon>span{font-size:52px}
+.product-photo-icon img{display:none!important}
+.compact-modal{max-width:450px}
+.modal-card input,.modal-card select,.modal-card textarea,.field-label input,.field-label select{border:1px solid #e1e8dd;border-radius:11px;background:#fbfcf9;color:#27362b;padding:12px 13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.modal-card input:focus,.modal-card select:focus,.modal-card textarea:focus,.field-label input:focus,.field-label select:focus{border-color:#7e9b78;box-shadow:0 0 0 3px rgba(94,132,86,.12)}
+input[type="date"]{color-scheme:light;min-height:43px;accent-color:#315c43;cursor:pointer}
+input[type="date"]::-webkit-calendar-picker-indicator{opacity:.78;cursor:pointer;filter:invert(31%) sepia(13%) saturate(900%) hue-rotate(85deg)}
+input[type="date"]::-webkit-datetime-edit{color:#334638}
+input[type="date"]::-webkit-datetime-edit-fields-wrapper{padding:0}
+.danger-button{background:#a94e43!important;color:#fff!important}
+.online-search-status{grid-column:1/-1;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #e7ece4;font-size:12px}
+.online-empty,.online-error{grid-column:1/-1;padding:18px;border-radius:12px;background:#fff;border:1px solid #e7ece4;font-size:12px;color:#788477}
+@media(max-width:600px){.recipe-visual.image-visual img{min-height:150px}.recipe-modal-hero{height:185px}.compact-modal{max-width:calc(100vw - 30px)}}
