@@ -215,7 +215,7 @@
     const video=$('#barcode-video');
     try{
       const codes=await window.__freshBarcodeDetector.detect(video);
-      if(codes.length&&codes[0].rawValue){const raw=codes[0].rawValue;let gtin=raw,expiry=null;const match=raw.match(/17(\d{2})(\d{2})(\d{2})/);if(match){const mm=Number(match[2]),dd=Number(match[3]);if(mm>=1&&mm<=12&&dd>=1&&dd<=31)expiry='20'+match[1]+'-'+match[2]+'-'+match[3];}const productCode=raw.match(/01(\d{14})/);if(productCode)gtin=productCode[1];$('#barcode-input').value=gtin;$('#barcode-expiry').value=expiry||'';await stopScanner();lookupBarcode(gtin,expiry);return;}
+      if(codes.length&&codes[0].rawValue){const raw=String(codes[0].rawValue).trim();let gtin='',expiry=null;const clean=raw.replace(/^\]d2/i,'');const match=clean.match(/(?:^|[^0-9])17(\d{2})(\d{2})(\d{2})/);if(match){const yy=Number(match[1]),mm=Number(match[2]),dd=Number(match[3]);if(mm>=1&&mm<=12&&dd>=1&&dd<=31)expiry='20'+match[1]+'-'+match[2]+'-'+match[3];}const productCode=clean.match(/(?:^|[^0-9])01(\d{14})/);if(productCode)gtin=productCode[1];else if(/^\d{8,14}$/.test(clean))gtin=clean;else{const possible=clean.match(/\b\d{14}\b/);if(possible)gtin=possible[0];}$('#barcode-input').value=gtin||clean;$('#barcode-expiry').value=expiry||'';await stopScanner();if(gtin){lookupBarcode(gtin,expiry);}else{$('#barcode-result').textContent='QR-код распознан, но в нём не удалось выделить GTIN товара. Код маркировки может содержать ссылку и криптографические данные. Проверьте упаковку или введите название вручную.';}return;}
     }catch(e){}
     barcodeFrame=requestAnimationFrame(scanFrame);
   }
