@@ -138,3 +138,13 @@ input[type="date"]::-webkit-datetime-edit-fields-wrapper{padding:0}
 .online-search-status{grid-column:1/-1;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #e7ece4;font-size:12px}
 .online-empty,.online-error{grid-column:1/-1;padding:18px;border-radius:12px;background:#fff;border:1px solid #e7ece4;font-size:12px;color:#788477}
 @media(max-width:600px){.recipe-visual.image-visual img{min-height:150px}.recipe-modal-hero{height:185px}.compact-modal{max-width:calc(100vw - 30px)}}
+
+/* Consistent branded modal forms and native calendar controls */
+.modal-card .field-label{display:grid;gap:7px;color:#5e6e5e;font-size:11px;font-weight:600}
+.modal-card .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.modal-card .full-field{grid-column:1/-1}
+.modal-card textarea{resize:vertical;min-height:75px}
+.modal-card input[type="number"],.modal-card input[type="text"],.modal-card select{width:100%;min-width:0}
+.modal-card input[type="date"]{width:100%;min-width:0}
+.modal-card .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:19px}
+@media(max-width:480px){.modal-card .form-grid{grid-template-columns:1fr}.modal-card .full-field{grid-column:auto}.modal-card .modal-actions>*{flex:1}}
