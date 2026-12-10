@@ -73,21 +73,27 @@
       {id:id(),name:'Огурцы',category:'vegetables',quantity:3,unit:'шт.',storage:'fridge',purchased:now,expiry:addDays(now,3),opened:false}
     ];
   }
+  function snapshotHome(s){return {products:s.products||[],shopping:s.shopping||[],used:s.used||[],family:s.family||['Я'],plan:s.plan||[],demo:!!s.demo};}
+  function initHomes(){state.homes=Array.isArray(state.homes)&&state.homes.length?state.homes:[{id:'home-main',name:'Мой дом',...snapshotHome(state)}];state.activeHomeId=state.activeHomeId||state.homes[0].id;const h=state.homes.find(x=>x.id===state.activeHomeId)||state.homes[0];state.activeHomeId=h.id;Object.assign(state,snapshotHome(h));}
+  function renderHomes(){const box=$('#home-switcher');if(!box)return;const active=state.homes.find(h=>h.id===state.activeHomeId)||state.homes[0];box.innerHTML='<button class="home-switch-button" id="home-switch-button" type="button"><span>⌂</span><span>'+esc(active.name)+'</span><span>⌄</span></button><div class="home-switch-menu hidden" id="home-switch-menu">'+state.homes.map(h=>'<button type="button" data-switch-home="'+esc(h.id)+'" class="'+(h.id===active.id?'selected':'')+'">'+esc(h.name)+(h.id===active.id?' ✓':'')+'</button>').join('')+'<button type="button" id="add-home-button" class="add-home-option">＋ Добавить дом <small>PRO</small></button></div>';}
+  function switchHome(id){const old=state.homes.find(h=>h.id===state.activeHomeId);if(old)Object.assign(old,snapshotHome(state));const next=state.homes.find(h=>h.id===id);if(!next)return;state.activeHomeId=id;Object.assign(state,snapshotHome(next));filter='all';query='';save();render();renderHomes();showToast('Открыт холодильник: '+next.name);}
+  function addHome(){if(!state.proActive){navigate('pro');showToast('Несколько домов доступны в подписке PRO');return;}const name=prompt('Как назовём новый дом?','Дача');if(!name||!name.trim())return;const h={id:id(),name:name.trim().slice(0,35),products:[],shopping:[],used:[],family:['Я'],plan:[],demo:false};state.homes.push(h);state.activeHomeId=h.id;Object.assign(state,snapshotHome(h));save();render();renderHomes();showToast('Дом «'+h.name+'» создан');}
+  function enableDemoPro(){state.proActive=true;save();renderHomes();showToast('Демо-доступ PRO включён на этом устройстве');}
+  async function hydrateProductImages(){const pending=state.products.filter(p=>!p.imageUrl&&!p.imageLookupDone);for(const p of pending.slice(0,8)){p.imageLookupDone=true;try{const url='https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(p.name)+'&search_simple=1&action=process&json=1&page_size=1&fields=product_name,brands,image_front_url,ingredients_text,nutriments';const res=await fetch(url);if(!res.ok)continue;const d=await res.json(),item=d.products?.find(x=>x.image_front_url||x.image_url);if(item){p.imageUrl=item.image_front_url||item.image_url;p.brand=p.brand||item.brands||'';p.ingredients=p.ingredients||item.ingredients_text||'';p.nutrition=p.nutrition||{energy:item.nutriments?.['energy-kcal_100g'],protein:item.nutriments?.proteins_100g,carbs:item.nutriments?.carbohydrates_100g,fat:item.nutriments?.fat_100g};save();}}catch(e){console.warn('Фото продукта недоступно',e);}}if(pending.length)render();}
+  function openProductDetails(pid){const p=state.products.find(x=>x.id===pid);if(!p)return;const n=p.nutrition||{},history=(p.history||[]).slice().reverse();$('#product-detail-title').textContent=p.name;$('#product-detail-content').innerHTML='<div class="detail-product-hero">'+(p.imageUrl?'<img src="'+esc(p.imageUrl)+'" alt="'+esc(p.name)+'">':'<span>'+emoji(p)+'</span>')+'</div><div class="detail-product-grid"><div><small>Бренд</small><strong>'+esc(p.brand||'Не указан')+'</strong></div><div><small>Категория</small><strong>'+esc(categories[p.category]||'Другое')+'</strong></div><div><small>Количество</small><strong>'+esc(p.quantity)+' '+esc(p.unit)+'</strong></div><div><small>Место хранения</small><strong>'+esc(storageNames[p.storage]||'Холодильник')+'</strong></div><div><small>Куплено</small><strong>'+niceDate(p.purchased)+'</strong></div><div><small>Годен до</small><strong>'+niceDate(p.expiry)+'</strong></div></div><h3>Состав</h3><p>'+esc(p.ingredients||'Нет данных от производителя')+'</p><h3>Пищевая ценность на 100 г</h3><div class="nutrition-grid"><span>Ккал <b>'+esc(n.energy??'—')+'</b></span><span>Белки <b>'+esc(n.protein??'—')+' г</b></span><span>Углеводы <b>'+esc(n.carbs??'—')+' г</b></span><span>Жиры <b>'+esc(n.fat??'—')+' г</b></span></div><h3>История</h3><div class="product-history">'+(history.length?history.map(x=>'<div><b>'+esc(x.action)+'</b><small>'+esc(x.at)+' · '+esc(x.note||'')+'</small></div>').join(''):'<p>История появится после изменения продукта.</p>')+'</div><div class="modal-actions"><button class="button button-outline" data-close-modal>Закрыть</button><button class="button button-primary" data-edit-product="'+esc(p.id)+'">Изменить данные</button></div>';openModal('product-detail-modal');}
+  function editProductDetails(pid){const p=state.products.find(x=>x.id===pid);if(!p)return;const brand=prompt('Бренд продукта',p.brand||'');if(brand===null)return;const ingredients=prompt('Состав продукта',p.ingredients||'');if(ingredients===null)return;const q=prompt('Количество ('+p.unit+')',String(p.quantity));if(q===null)return;const before=p.quantity;p.brand=brand.trim();p.ingredients=ingredients.trim();p.quantity=Math.max(.1,Number(q)||before);p.history=p.history||[];p.history.push({action:'Изменение карточки',at:new Date().toLocaleString('ru-RU'),note:'Количество: '+before+' → '+p.quantity+' '+p.unit});save();closeModal();render();openProductDetails(pid);}
   function load() {
     try { const raw=localStorage.getItem(KEY); if(raw){const v=JSON.parse(raw);return {products:Array.isArray(v.products)?v.products:[],shopping:Array.isArray(v.shopping)?v.shopping:[],used:Array.isArray(v.used)?v.used:[],family:Array.isArray(v.family)?v.family:['Я'],plan:Array.isArray(v.plan)?v.plan:[],demo:!!v.demo};} }
     catch(e){console.warn('Storage read failed',e);}
     return {products:seed(),shopping:[],used:[],family:['Я'],plan:[],demo:true};
   }
-  let state=load(), filter='all', query='', currentRecipe=null, toastTimer; state.used=state.used||[];state.family=state.family||['Я'];state.plan=state.plan||[];
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){showToast('Не удалось сохранить данные в браузере.');}}
+  let state=load(), filter='all', query='', currentRecipe=null, toastTimer; state.used=state.used||[];state.family=state.family||['Я'];state.plan=state.plan||[];initHomes();
+  function save(){try{if(state.homes?.length){const h=state.homes.find(x=>x.id===state.activeHomeId);if(h)Object.assign(h,snapshotHome(state));}localStorage.setItem(KEY,JSON.stringify(state));}catch(e){showToast('Не удалось сохранить данные в браузере.');}}
   function productInfo(name){const s=name.toLocaleLowerCase('ru-RU');return catalog.find(x=>x.keys.some(k=>s.includes(k)))||null;}
   function emoji(p){return productInfo(p.name)?.emoji||categoryEmoji[p.category]||'📦';}
   function expiry(p){const n=daysLeft(p.expiry);if(n<0)return {days:n,label:'Просрочен на '+Math.abs(n)+' дн.',cls:'expired'};if(n===0)return {days:n,label:'Сегодня',cls:'danger'};if(n===1)return {days:n,label:'Завтра',cls:'danger'};if(n<=3)return {days:n,label:n+' дн.',cls:'warning'};return {days:n,label:n+' дн.',cls:''};}
   function sorted(list){return [...list].sort((a,b)=>daysLeft(a.expiry)-daysLeft(b.expiry));}
-  function productCard(p){
-    const e=expiry(p);
-    return '<article class="product-card"><div class="product-card-top"><div class="product-emoji">'+emoji(p)+'</div><button class="product-menu" data-delete-product="'+esc(p.id)+'" aria-label="Удалить" title="Удалить">···</button></div><div class="product-name" title="'+esc(p.name)+'">'+esc(p.name)+'</div><div class="product-quantity">'+esc(p.quantity)+' '+esc(p.unit)+' · '+esc(categories[p.category]||'Другое')+'</div><div class="product-card-bottom"><span class="expiry-badge '+e.cls+'">'+esc(e.label)+'</span><button class="text-button" data-use-product="'+esc(p.id)+'">Использовано ✓</button></div></article>';
-  }
+  function productCard(p){const e=expiry(p);return '<article class="product-card product-card-photo" data-product-details="'+esc(p.id)+'"><div class="product-photo">'+(p.imageUrl?'<img src="'+esc(p.imageUrl)+'" alt="'+esc(p.name)+'" loading="lazy">':'<span>'+emoji(p)+'</span>')+'<button class="product-menu" data-delete-product="'+esc(p.id)+'" aria-label="Удалить">···</button></div><div class="product-card-info"><div class="product-name">'+esc(p.name)+'</div><div class="product-quantity">'+esc(p.quantity)+' '+esc(p.unit)+' · '+esc(categories[p.category]||'Другое')+'</div><div class="product-card-bottom"><span class="expiry-badge '+e.cls+'">'+esc(e.label)+'</span><button class="text-button" data-use-product="'+esc(p.id)+'">Использовано ✓</button></div><small class="product-open-hint">Открыть карточку продукта</small></div></article>';}
   function recipeMatches(){
     const available=state.products.filter(p=>daysLeft(p.expiry)>=0).map(p=>p.name.toLocaleLowerCase('ru-RU'));
     return recipes.map(r=>{
@@ -249,6 +255,12 @@
 
   document.addEventListener('click',e=>{
     const nav=e.target.closest('[data-nav]');if(nav){e.preventDefault();navigate(nav.dataset.nav);return;}
+    const detail=e.target.closest('[data-product-details]');if(detail&&!e.target.closest('[data-delete-product]')&&!e.target.closest('[data-use-product]')){openProductDetails(detail.dataset.productDetails);return;}
+    const edit=e.target.closest('[data-edit-product]');if(edit){editProductDetails(edit.dataset.editProduct);return;}
+    if(e.target.closest('#home-switch-button')){$('#home-switch-menu').classList.toggle('hidden');return;}
+    const sw=e.target.closest('[data-switch-home]');if(sw){switchHome(sw.dataset.switchHome);return;}
+    if(e.target.closest('#add-home-button')){addHome();return;}
+    if(e.target.closest('#enable-demo-pro')){enableDemoPro();return;}
     if(e.target.closest('[data-open-add]')){openAdd();return;}
     if(e.target.closest('[data-close-modal]')){closeModal();return;}
     const r=e.target.closest('[data-open-recipe]');if(r){openRecipe(r.dataset.openRecipe);return;}
@@ -263,9 +275,9 @@
   ['product-category','product-storage','product-purchased'].forEach(x=>$('#'+x).addEventListener('change',suggestExpiry));
   $('#product-form').addEventListener('submit',e=>{
     e.preventDefault();const name=$('#product-name').value.trim();if(!name)return;
-    const info=productInfo(name),p={id:id(),name,category:info?.cat||$('#product-category').value,quantity:Number($('#product-quantity').value),unit:$('#product-unit').value,storage:$('#product-storage').value,purchased:$('#product-purchased').value,expiry:$('#product-expiry').value,opened:$('#product-opened').checked};
+    const info=productInfo(name),p={id:id(),name,category:info?.cat||$('#product-category').value,quantity:Number($('#product-quantity').value),unit:$('#product-unit').value,storage:$('#product-storage').value,purchased:$('#product-purchased').value,expiry:$('#product-expiry').value,opened:$('#product-opened').checked,brand:'',ingredients:'',nutrition:{},history:[{action:'Добавлен',at:new Date().toLocaleString('ru-RU'),note:'Количество: '+$('#product-quantity').value+' '+$('#product-unit').value}]};
     if(!p.purchased||!p.expiry||p.expiry<p.purchased){showToast('Проверьте даты покупки и срока годности');return;}
-    state.products.push(p);state.demo=false;save();closeModal();render();showToast('«'+name+'» добавлен в холодильник');
+    state.products.push(p);state.demo=false;save();closeModal();render();hydrateProductImages();showToast('«'+name+'» добавлен в холодильник');
   });
   $('#shopping-form').addEventListener('submit',e=>{e.preventDefault();addShopping($('#shopping-input').value);});
   $('#shopping-items').addEventListener('change',e=>{const c=e.target.closest('[data-toggle-shopping]');if(!c)return;const item=state.shopping.find(x=>x.id===c.dataset.toggleShopping);if(item)item.done=c.checked;save();renderShopping();});
@@ -273,7 +285,8 @@
   $('#product-search').addEventListener('input',e=>{query=e.target.value;renderFridge();});
   $('#hero-recipe-button').addEventListener('click',()=>{navigate('recipes');const r=recipeMatches()[0];if(r)openRecipe(r.id);else showToast('Добавьте продукты, чтобы подобрать рецепт');});
   $('#notification-button').addEventListener('click',()=>{const n=state.products.filter(p=>daysLeft(p.expiry)<=3).length;if(!n)showToast('Срочных продуктов пока нет');else{navigate('fridge');showToast('Внимание: '+n+' продукт(а) требуют внимания');}});
-  $('#subscribe-button').addEventListener('click',()=>showToast('Подписка появится после подключения сервера и оплаты'));
+  $('#subscribe-button').addEventListener('click',()=>showToast('Оплата появится после подключения сервера. Демо-доступ можно включить ниже.'));
+  $('#enable-demo-pro')?.addEventListener('click',enableDemoPro);
   $('#yearly-button').addEventListener('click',()=>showToast('Годовой тариф будет доступен после запуска оплаты'));
   $('#storage-info-button').addEventListener('click',()=>alert('Сейчас данные сохраняются только в локальном хранилище этого браузера на этом устройстве. Они не синхронизируются с другими устройствами и не отправляются на сервер. Не очищайте данные сайта, если хотите сохранить список. Для аккаунтов, общей базы и оплаты потребуется серверная часть.'));
   $('#today-date').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
@@ -299,5 +312,5 @@
   $('#basket-suggestions').addEventListener('click',e=>{const b=e.target.closest('[data-basket-add]');if(b)addShopping(b.dataset.basketAdd);});
   document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){const v=n.dataset.nav;if(v==='family')renderFamily();if(v==='impact')renderImpact();if(v==='basket')renderBasket();if(v==='planner')renderPlan();}});
 
-  render();renderFamily();renderImpact();renderBasket();renderPlan();checkExpiryNotifications();save();
+  render();renderFamily();renderImpact();renderBasket();renderPlan();checkExpiryNotifications();hydrateProductImages();save();
 })();
