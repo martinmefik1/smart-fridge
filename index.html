@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <div class="app-shell">
@@ -137,7 +137,7 @@
           </div>
           <div class="recipe-banner"><div><span class="hero-kicker">✦ ПОДБОР ПО ВАШИМ ПРОДУКТАМ</span><h2>Что есть — то и готовим.</h2><p>Покажем блюда, для которых у вас уже есть большая часть ингредиентов.</p></div><div class="recipe-banner-icon">♨</div></div>
           <div class="recipe-search-tools"><label class="search-box"><span>⌕</span><input id="online-recipe-search" type="search" placeholder="Найти блюдо в интернете..."></label><button class="button button-primary" id="online-recipe-find">Искать рецепты</button><button class="button button-outline" id="online-recipe-popular">Популярные блюда</button></div><p class="field-hint">Онлайн-каталог: рецепты, фотографии и пошаговые инструкции из внешней базы.</p><div class="section-heading recipe-heading"><div><div class="eyebrow">ПОДХОДЯТ ВАМ</div><h2>Рецепты из холодильника</h2></div><span class="result-count" id="recipe-result-count"></span></div>
-          <div class="recipe-grid" id="recipe-grid"></div>
+          <div class="recipe-source-row"><div><strong>Нужно ещё больше идей?</strong><small>Откройте каталог RussianFood с десятками тысяч рецептов и фильтрами по блюдам.</small></div><a class="button button-outline" href="https://www.russianfood.com/recipes/bytype/?fid=3" target="_blank" rel="noopener noreferrer">Каталог RussianFood ↗</a></div><div class="recipe-grid" id="recipe-grid"></div>
           <div class="empty-state hidden" id="recipes-empty"><div class="empty-illustration">🍳</div><h3>Нужно немного ингредиентов</h3><p>Добавьте продукты в холодильник, и здесь появятся идеи для блюд.</p><button class="button button-primary" data-nav="fridge">Открыть холодильник</button></div>
         </section>
 
@@ -225,7 +225,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
   <script src="enhancements.js?v=4"></script>
 </body>
 </html>
