@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <div class="app-shell">
@@ -43,7 +43,7 @@
     <main class="main-area">
       <header class="topbar">
         <button class="mobile-brand" data-nav="dashboard" aria-label="На главную"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">свежо<span>.</span></span></button>
-        <div class="breadcrumbs"><span>Мой дом</span><span class="crumb-sep">/</span><strong id="page-title">Обзор</strong></div>
+        <div class="breadcrumbs"><span>Мой дом</span><span class="crumb-sep">/</span><strong id="page-title">Обзор</strong></div><div id="home-switcher" class="home-switcher" aria-label="Переключение домов"></div>
         <div class="topbar-actions">
           <button class="icon-button notification-button" id="notification-button" aria-label="Уведомления">♧<i id="notification-dot"></i></button>
           <button class="profile-chip" id="profile-button" type="button" aria-label="Открыть профиль"><span class="avatar">Г</span><span class="profile-name">Мой профиль</span><span class="chevron">⌄</span></button>
@@ -71,7 +71,7 @@
             <div class="hero-art" aria-hidden="true">
               <div class="hero-circle circle-one"></div><div class="hero-circle circle-two"></div>
               <div class="food-plate"><div class="plate-inner"><span class="food-leaf leaf-a">✦</span><span class="food-leaf leaf-b">✦</span><span class="food-tomato">●</span><span class="food-herb">〰</span><span class="food-citrus">◒</span></div></div>
-              <span class="art-label label-top">FRESH DAILY</span><span class="art-label label-bottom">GOOD FOOD, LESS WASTE</span>
+              <span class="art-label label-top">СВЕЖЕЕ КАЖДЫЙ ДЕНЬ</span><span class="art-label label-bottom">ВКУСНО И БЕЗ ОТХОДОВ</span>
             </div>
           </div>
 
@@ -162,7 +162,7 @@
           <div class="page-intro"><div><div class="eyebrow">БОЛЬШЕ ПОЛЬЗЫ КАЖДЫЙ ДЕНЬ</div><h1>Свежо PRO<span class="heading-dot">.</span></h1><p class="muted lead">Ваш личный помощник на кухне — от меню до последнего кусочка.</p></div></div>
           <div class="pro-hero"><div><span class="pro-label">✦ МЕНЬШЕ РУТИНЫ, БОЛЬШЕ ВКУСА</span><h2>Еда, покупки и планы.<br><em>Всё в одном месте.</em></h2><p>Расширьте возможности Свежо и превратите обычный холодильник в продуманную систему питания.</p></div><div class="pro-hero-stamp">PRO<br><span>✦</span></div></div>
           <div class="pro-benefits"><article><span>♨</span><h3>Умные рецепты</h3><p>Идеи блюд по вашим продуктам и вкусовым предпочтениям.</p></article><article><span>▦</span><h3>Меню на неделю</h3><p>План питания с автоматическим списком недостающих покупок.</p></article><article><span>♡</span><h3>Семейный доступ</h3><p>Один общий холодильник для всех, кто живёт вместе.</p></article><article><span>✧</span><h3>Умные подсказки</h3><p>Больше идей, как использовать продукты вовремя.</p></article></div>
-          <div class="pricing-wrap"><div class="pricing-heading"><div class="eyebrow">ВЫБЕРИТЕ СВОЙ ПЛАН</div><h2>Больше свежих идей.</h2><p class="muted">Тарифы примерные. Оплата пока не подключена.</p></div><div class="pricing-grid"><article class="price-card"><span class="price-name">Бесплатно</span><div class="price-value">0 ₽<span>/ навсегда</span></div><p>Всё необходимое для порядка в холодильнике.</p><ul><li>Учёт продуктов</li><li>Контроль сроков</li><li>Список покупок</li><li>Базовые рецепты</li></ul><button class="button button-outline full-width" disabled>Ваш текущий план</button></article><article class="price-card featured-price"><span class="popular-tag">ПОПУЛЯРНЫЙ</span><span class="price-name">Свежо PRO</span><div class="price-value">149 ₽<span>/ месяц</span></div><p>Больше возможностей для тех, кто любит планировать.</p><ul><li>Всё из бесплатного тарифа</li><li>Расширенная книга рецептов</li><li>Меню на 7 дней</li><li>Семейный доступ</li></ul><button class="button button-primary full-width" id="subscribe-button">Скоро запуск</button></article><article class="price-card"><span class="price-name">Годовой</span><div class="price-value">1 190 ₽<span>/ год</span></div><p>Выгоднее при использовании весь год.</p><ul><li>Все возможности PRO</li><li>Одна оплата на год</li><li>Экономия относительно помесячной оплаты</li></ul><button class="button button-outline full-width" id="yearly-button">Скоро запуск</button></article></div></div>
+          <div class="pricing-wrap"><div class="pricing-heading"><div class="eyebrow">ВЫБЕРИТЕ СВОЙ ПЛАН</div><h2>Больше свежих идей.</h2><p class="muted">Тарифы примерные. Оплата пока не подключена.</p></div><div class="pricing-grid"><article class="price-card"><span class="price-name">Бесплатно</span><div class="price-value">0 ₽<span>/ навсегда</span></div><p>Всё необходимое для порядка в холодильнике.</p><ul><li>Учёт продуктов</li><li>Контроль сроков</li><li>Список покупок</li><li>Базовые рецепты</li></ul><button class="button button-outline full-width" disabled>Ваш текущий план</button></article><article class="price-card featured-price"><span class="popular-tag">ПОПУЛЯРНЫЙ</span><span class="price-name">Свежо PRO</span><div class="price-value">149 ₽<span>/ месяц</span></div><p>Больше возможностей для тех, кто любит планировать.</p><ul><li>Всё из бесплатного тарифа</li><li>Расширенная книга рецептов</li><li>Меню на 7 дней</li><li>Семейный доступ</li></ul><button class="button button-primary full-width" id="subscribe-button">Скоро запуск</button><button class="button button-outline full-width demo-pro-button" id="enable-demo-pro">Включить демо-доступ PRO</button></article><article class="price-card"><span class="price-name">Годовой</span><div class="price-value">1 190 ₽<span>/ год</span></div><p>Выгоднее при использовании весь год.</p><ul><li>Все возможности PRO</li><li>Одна оплата на год</li><li>Экономия относительно помесячной оплаты</li></ul><button class="button button-outline full-width" id="yearly-button">Скоро запуск</button></article></div></div>
         </section>
 
         <footer class="app-footer"><span>свежо<span class="heading-dot">.</span> <span id="footer-year"></span></span><span>Меньше отходов. Больше вкусных дней.</span><button id="storage-info-button">О данных и хранении</button></footer>
@@ -184,6 +184,8 @@
       </form>
     </div>
   </div>
+
+  <div class="modal-backdrop hidden" id="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="product-detail-title"><div class="modal-card recipe-modal-card"><div class="modal-head"><div><div class="eyebrow">КАРТОЧКА ПРОДУКТА</div><h2 id="product-detail-title">Продукт</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><div id="product-detail-content"></div></div></div>
 
   <div class="modal-backdrop hidden" id="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
     <div class="modal-card recipe-modal-card"><div class="modal-head"><div><div class="eyebrow">ИДЕЯ ДЛЯ ВАС</div><h2 id="recipe-modal-title">Рецепт</h2></div><button class="modal-close" data-close-modal aria-label="Закрыть">×</button></div><div id="recipe-modal-content"></div></div>
@@ -223,7 +225,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=6"></script>
   <script src="enhancements.js?v=4"></script>
 </body>
 </html>
