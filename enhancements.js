@@ -32,18 +32,24 @@
     box.insertAdjacentHTML('afterbegin',meals.map(card).join(''));
   }
   async function search(term,random,target){
-    const box=$(target);if(box)box.insertAdjacentHTML('afterbegin','<div class="online-loading">Загружаем блюда из внешней базы…</div>');
+    const box=$(target);if(!box)return;
+    box.querySelectorAll('.online-recipe-card,.online-loading,.online-empty,.online-error').forEach(x=>x.remove());
+    const old=box.querySelector('.online-search-status');if(old)old.remove();
+    const status=document.createElement('p');status.className='online-search-status online-loading';status.textContent='Ищем блюда…';box.prepend(status);
     try{
-      let raw;
-      if(random){
-        const data=await Promise.all(Array.from({length:8},()=>request(API+'/random.php')));
-        raw=data.flat();
-      } else if(term) raw=await request(API+'/search.php?s='+encodeURIComponent(term));
-      else raw=await request(API+'/search.php?f=c');
-      meals=await Promise.all(raw.filter((m,i,a)=>a.findIndex(x=>x.idMeal===m.idMeal)===i).map(async m=>{const item=normalize(m);if(!titleRu[m.strMeal])item.name=await translateText(item.name);return item;}));
-      if(box){box.querySelectorAll('.online-loading').forEach(x=>x.remove());renderOnline(target);}
-      if(!meals.length&&box)box.insertAdjacentHTML('afterbegin','<p class="muted">По запросу ничего не найдено. Попробуйте другое название.</p>');
-    }catch(e){if(box){box.querySelectorAll('.online-loading').forEach(x=>x.remove());box.insertAdjacentHTML('afterbegin','<p class="muted">Не удалось связаться с каталогом. Проверьте интернет.</p>');}}
+      let raw=[];
+      if(random){const data=await Promise.all(Array.from({length:8},()=>request(API+'/random.php')));raw=data.flat();}
+      else if(term){
+        const english=await translateText(term);
+        raw=await request(API+'/search.php?s='+encodeURIComponent(english));
+        if(!raw.length){const words=english.toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3);for(const word of words.slice(0,3)){const found=await request(API+'/search.php?s='+encodeURIComponent(word));raw.push(...found);}}
+        if(!raw.length){const ingredients=english.toLowerCase().match(/chicken|beef|pork|fish|potato|pasta|rice|egg|cheese|tomato|mushroom|onion|carrot|salmon|shrimp/g)||[];for(const ing of [...new Set(ingredients)]){raw.push(...await request(API+'/filter.php?i='+encodeURIComponent(ing)));}}
+      } else raw=await request(API+'/search.php?f=c');
+      const unique=raw.filter((m,i,all)=>m&&m.idMeal&&all.findIndex(x=>x.idMeal===m.idMeal)===i).slice(0,24);
+      meals=await Promise.all(unique.map(async m=>{const item=normalize(m);if(!titleRu[m.strMeal])item.name=await translateText(item.name);return item;}));
+      status.remove();renderOnline(target);
+      if(!meals.length){const empty=document.createElement('p');empty.className='muted online-empty';empty.textContent='В онлайн-каталоге ничего не найдено. Попробуйте короткое название или выберите популярные блюда.';box.prepend(empty);}
+    }catch(err){status.remove();const error=document.createElement('p');error.className='muted online-error';error.textContent='Каталог временно не ответил. Проверьте соединение и повторите поиск.';box.prepend(error);}
   }
   async function detail(id){
     const backdrop=$('#recipe-modal'),title=$('#recipe-modal-title'),body=$('#recipe-modal-content');
@@ -106,10 +112,10 @@
     if(e.target.closest('#plan-to-shopping')){e.preventDefault();e.stopImmediatePropagation();addPlanShopping();return;}
     if(e.target.closest('#chef-find')){e.preventDefault();e.stopImmediatePropagation();chefSearch();return;}
     if(e.target.closest('#chef-online')){e.preventDefault();e.stopImmediatePropagation();const q=$('#chef-query')?.value.trim()||inventoryNames()[0]||'';search(q,false,'#chef-results');return;}
-    if(e.target.closest('#online-recipe-find')){search($('#online-recipe-search')?.value.trim()||'',false,'#recipe-grid');return;}
+    if(e.target.closest('#online-recipe-find')){e.preventDefault();const q=$('#online-recipe-search')?.value.trim()||'';search(q,false,'#recipe-grid');return;}
     if(e.target.closest('#online-recipe-popular')){search('',true,'#recipe-grid');return;}
-    if(e.target.closest('[data-nav="recipes"]'))setTimeout(()=>search('chicken',false,'#recipe-grid'),50);
+    if(e.target.closest('[data-nav="recipes"]'))setTimeout(()=>{const q=$('#online-recipe-search')?.value.trim()||'';if(q)search(q,false,'#recipe-grid');},50);
     if(e.target.closest('[data-nav="planner"]'))setTimeout(()=>{const s=getState();if(s.plan?.length)renderPlan(s.plan.map(d=>d.meals||{}));},50);
   },true);
-  search('chicken',false,'#recipe-grid');
+  // Не запускаем фоновый поиск при загрузке: он затирал результаты и показывал дубли.
 })();
